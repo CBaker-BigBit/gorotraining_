@@ -1,2012 +1,4484 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Goro Ramen Training</title>
+
   <style>
+
     :root {
+
       --bg-deep: #07111f;
+
       --bg-mid: #10243d;
+
       --accent: #d0a23b;
+
       --accent-2: #f2c96b;
+
       --accent-dark-red: #5b0a0a;
+
       --accent-red-glow: rgba(150, 24, 24, 0.42);
+
       --text-light: #fef7dd;
+
       --text-muted: #e8d7a3;
+
       --border: rgba(242, 201, 107, 0.35);
+
       --panel: rgba(7, 17, 31, 0.94);
+
       --shadow: rgba(0, 0, 0, 0.45);
+
       --font-body: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;
+
       --font-display: 'Franklin Gothic Demi', 'Arial Narrow', 'Trebuchet MS', sans-serif;
+
     }
+
+
 
     * { box-sizing: border-box; }
+
     body {
+
       margin: 0;
+
       font-family: var(--font-body);
+
       background: radial-gradient(circle at top, #16314f 0%, #07111f 55%, #030812 100%);
+
       color: var(--text-light);
+
       position: relative;
+
     }
+
     body::before {
+
       content: '';
+
       position: fixed;
+
       inset: 0;
+
       pointer-events: none;
+
       z-index: 0;
+
       background:
+
         radial-gradient(circle at 15% 12%, rgba(255, 216, 102, 0.18), transparent 34%),
+
         radial-gradient(circle at 85% 18%, rgba(255, 216, 102, 0.16), transparent 30%),
+
         radial-gradient(circle at 50% 85%, rgba(255, 216, 102, 0.12), transparent 34%);
+
     }
+
     .page {
+
       max-width: 1180px;
+
       margin: 0 auto;
+
       padding: 40px 20px 60px;
+
       position: relative;
+
       z-index: 1;
+
     }
+
     .hero {
+
       text-align: center;
+
       padding: 44px 30px 36px;
+
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+
       border: 2px solid #ffd866;
+
       outline: 4px solid var(--accent-dark-red);
+
       border-radius: 32px;
+
       box-shadow:
+
         0 0 0 2px rgba(255, 255, 255, 0.24),
+
         0 0 26px rgba(150, 24, 24, 0.45),
+
         0 0 0 2px rgba(255, 216, 102, 0.25),
+
         0 0 30px rgba(255, 204, 72, 0.55),
+
         0 0 70px rgba(255, 204, 72, 0.35),
+
         0 30px 90px rgba(0, 0, 0, 0.5);
+
       backdrop-filter: blur(14px);
+
       position: relative;
+
       overflow: hidden;
+
     }
+
     .hero::before {
+
       content: '';
+
       position: absolute;
+
       inset: 0;
+
       background: radial-gradient(circle at top, rgba(255, 216, 102, 0.28), transparent 55%);
+
       pointer-events: none;
+
     }
+
     .hero::after {
+
       content: '';
+
       position: absolute;
+
       inset: 0;
+
       background:
+
         radial-gradient(circle at top left, rgba(255, 216, 102, 0.4), transparent 34%),
+
         radial-gradient(circle at top right, rgba(255, 216, 102, 0.4), transparent 34%),
+
         radial-gradient(circle at bottom left, rgba(255, 216, 102, 0.4), transparent 34%),
+
         radial-gradient(circle at bottom right, rgba(255, 216, 102, 0.4), transparent 34%);
+
       pointer-events: none;
+
     }
+
     .hero-content { position: relative; z-index: 1; }
+
     .hero-logo {
+
       max-width: 540px;
+
       margin: 0 auto 22px;
+
       display: block;
+
       border-radius: 22px;
+
       border: 6px solid #ffd866;
+
       outline: 4px solid var(--accent-dark-red);
+
       box-shadow:
+
         0 0 0 2px rgba(255, 255, 255, 0.28),
+
         0 0 20px rgba(150, 24, 24, 0.5),
+
         0 0 0 6px rgba(255, 216, 102, 0.2),
+
         0 0 24px rgba(255, 204, 72, 0.45),
+
         0 20px 45px rgba(0, 0, 0, 0.35);
+
       background: rgba(255,255,255,0.08);
+
       padding: 8px;
+
     }
+
     .hero h1 {
+
       font-size: 72px;
+
       margin: 0 0 18px;
+
       letter-spacing: 0.16em;
+
       line-height: 1.02;
+
       color: var(--accent-2);
+
       text-shadow: 0 12px 30px rgba(208, 162, 59, 0.2);
+
     }
+
     .hero p {
+
       font-size: 20px;
+
       max-width: 860px;
+
       margin: 0 auto;
+
       color: var(--text-muted);
+
       line-height: 1.75;
+
       font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;
+
     }
+
     .tab-bar {
+
       margin-top: 34px;
+
       display: flex;
+
       flex-wrap: wrap;
+
       justify-content: center;
+
       gap: 12px;
+
     }
+
     .study-bar {
+
       margin-top: 16px;
+
       display: flex;
+
       justify-content: center;
+
     }
+
     .tab-button {
+
       position: relative;
+
       font-family: Garamond, 'Palatino Linotype', 'Book Antiqua', serif;
+
       border: 4px solid #ffd866;
+
       outline: 3px solid var(--accent-dark-red);
+
       background: linear-gradient(180deg, #10243d, #07111f);
+
       color: var(--text-light);
+
       cursor: pointer;
+
       font-size: 12px;
+
       letter-spacing: 0.12em;
+
       font-weight: 600;
+
       padding: 0;
+
       width: 168px;
+
       height: 168px;
+
       display: inline-flex;
+
       align-items: center;
+
       justify-content: center;
+
       text-align: center;
+
       border-radius: 50%;
+
       transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+
       box-shadow:
+
         0 0 0 4px rgba(255, 216, 102, 0.16),
+
         0 0 22px rgba(150, 24, 24, 0.2),
+
         0 0 34px rgba(255, 216, 102, 0.42),
+
         0 14px 36px rgba(0,0,0,0.28);
+
     }
+
     .study-flash-button {
+
       width: min(100%, 940px);
+
       height: auto;
+
       min-height: 64px;
+
       padding: 16px 24px;
+
       border-radius: 18px;
+
       border: 4px solid #ffd866;
+
       outline: 3px solid var(--accent-dark-red);
+
       font-size: 20px;
+
       letter-spacing: 0.16em;
+
       text-transform: uppercase;
+
       background: linear-gradient(180deg, #1b3557, #07111f);
+
       box-shadow:
+
         0 0 0 4px rgba(255, 216, 102, 0.16),
+
         0 0 22px rgba(150, 24, 24, 0.2),
+
         0 0 34px rgba(255, 216, 102, 0.42),
+
         0 14px 36px rgba(0,0,0,0.28);
+
     }
+
     .study-flash-button.active {
+
       background: linear-gradient(180deg, #254872, #07111f);
+
       color: #ffd866;
+
     }
+
     .study-flash-button:hover {
+
       transform: translateY(-2px) scale(1.01);
+
     }
+
     .tab-button.active {
+
       background: linear-gradient(180deg, #3f0505 0%, #6b0909 24%, #d38a1a 58%, #ffd866 78%, #ffef9f 100%);
+
       color: #ffffff;
+
       outline-color: #7a1313;
+
       box-shadow:
+
         0 0 0 4px rgba(255, 216, 102, 0.2),
+
         0 0 26px rgba(170, 26, 26, 0.3),
+
         0 0 44px rgba(255, 216, 102, 0.6),
+
         0 0 88px rgba(255, 216, 102, 0.34),
+
         0 14px 36px rgba(0,0,0,0.28);
+
       transform: translateY(-2px) scale(1.02);
+
     }
+
     .tab-button:hover {
+
       transform: translateY(-2px) scale(1.01);
+
       outline-color: #7a1313;
+
       box-shadow:
+
         0 0 0 4px rgba(255, 216, 102, 0.2),
+
         0 0 40px rgba(255, 216, 102, 0.5),
+
         0 14px 36px rgba(0,0,0,0.28);
+
     }
+
     .tab-content {
+
       margin-top: 30px;
+
       display: none;
+
     }
+
     .tab-content.active {
+
       display: block;
+
     }
+
     .section-card {
+
       background: var(--panel);
+
       border: 1px solid rgba(255, 216, 102, 0.28);
+
       border-radius: 28px;
+
       padding: 30px;
+
       box-shadow:
+
         0 0 26px rgba(150, 24, 24, 0.2),
+
         0 0 26px rgba(255, 216, 102, 0.22),
+
         0 24px 60px rgba(0,0,0,0.55);
+
     }
+
     .section-card h2 {
+
       font-family: var(--font-display);
+
       font-size: 38px;
+
       margin-bottom: 18px;
+
       color: var(--accent-2);
+
       letter-spacing: 0.08em;
+
       text-transform: uppercase;
+
     }
+
     .section-card p {
+
       color: var(--text-muted);
+
       line-height: 1.7;
+
       font-size: 18px;
+
     }
+
     .card-grid {
+
       display: grid;
+
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
       gap: 24px;
+
       margin-top: 20px;
+
     }
+
     .study-flash-grid {
+
       margin-top: 22px;
+
       display: grid;
+
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
       gap: 18px;
+
     }
+
     .flash-card {
+
       perspective: 1200px;
+
       min-height: 430px;
+
     }
+
     .flash-card-inner {
+
       position: relative;
+
       width: 100%;
+
       min-height: 430px;
+
       transition: transform 0.65s ease;
+
       transform-style: preserve-3d;
+
     }
+
     .flash-card.flipped .flash-card-inner {
+
       transform: rotateY(180deg);
+
     }
+
     .flash-card-face {
+
       position: absolute;
+
       inset: 0;
+
       border: 4px solid var(--accent);
+
       border-radius: 26px;
+
       background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+
       box-shadow:
+
         0 0 20px rgba(150, 24, 24, 0.2),
+
         0 0 0 4px rgba(208, 162, 59, 0.3),
+
         0 0 28px rgba(255, 216, 102, 0.24),
+
         0 20px 40px rgba(208, 162, 59, 0.16);
+
       padding: 20px;
+
       backface-visibility: hidden;
+
       display: flex;
+
       flex-direction: column;
+
       justify-content: space-between;
+
       gap: 14px;
+
     }
+
     .flash-card-front h3,
+
     .flash-card-back h3 {
+
       margin: 0;
+
       font-family: var(--font-display);
+
       font-size: 22px;
+
       letter-spacing: 0.1em;
+
       text-transform: uppercase;
+
       color: var(--accent-2);
+
       text-align: center;
+
     }
+
     .flash-ingredients {
+
       margin: 0;
+
       padding-left: 20px;
+
       color: var(--text-light);
+
       line-height: 1.55;
+
       font-size: 15px;
+
       overflow: auto;
+
       flex: 1;
+
     }
+
     .flash-ingredients li {
+
       margin-bottom: 7px;
+
     }
+
     .flash-card-back {
+
       transform: rotateY(180deg);
+
       align-items: center;
+
       justify-content: center;
+
       text-align: center;
+
       border-color: var(--accent-dark-red);
+
       outline: 3px solid rgba(150, 24, 24, 0.6);
+
     }
+
     .flash-answer-label {
+
       font-size: 13px;
+
       letter-spacing: 0.14em;
+
       color: var(--text-muted);
+
       text-transform: uppercase;
+
     }
+
     .flash-answer-name {
+
       font-family: var(--font-display);
+
       font-size: 34px;
+
       letter-spacing: 0.08em;
+
       text-transform: uppercase;
+
       color: var(--accent-2);
+
       line-height: 1.2;
+
     }
+
     .flash-flip-button {
+
       margin-top: 8px;
+
       border: 2px solid #ffd866;
+
       background: rgba(208, 162, 59, 0.2);
+
       color: var(--text-light);
+
       padding: 10px 14px;
+
       border-radius: 10px;
+
       font-weight: 800;
+
       letter-spacing: 0.08em;
+
       cursor: pointer;
+
       width: 100%;
+
     }
+
     .flash-flip-button:hover {
+
       background: #ffd866;
+
       color: #07111f;
+
     }
+
     .card-item {
+
       background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+
       border: 4px solid var(--accent);
+
       border-radius: 28px;
+
       padding: 24px;
+
       text-align: center;
+
       box-shadow:
+
         0 0 20px rgba(150, 24, 24, 0.2),
+
         0 0 0 4px rgba(208, 162, 59, 0.3),
+
         0 0 28px rgba(255, 216, 102, 0.24),
+
         0 20px 40px rgba(208, 162, 59, 0.16);
+
     }
+
     .card-item h3 {
+
       font-family: var(--font-display);
+
       font-size: 28px;
+
       margin-bottom: 12px;
+
       color: var(--accent-2);
+
       text-transform: uppercase;
+
       letter-spacing: 0.08em;
+
     }
+
     .card-item img {
+
       width: 100%;
+
       height: 240px;
+
       object-fit: cover;
+
       border-radius: 20px;
+
       border: 1px solid rgba(255,255,255,0.18);
+
       box-shadow: 0 20px 45px rgba(1,18,45,0.35);
+
     }
+
     .card-item p {
+
       font-size: 15px;
+
       margin-top: 12px;
+
       color: var(--text-muted);
+
     }
+
     .food-category-grid {
+
       display: grid;
+
       grid-template-columns: repeat(5, minmax(0, 1fr));
+
       gap: 12px;
+
       overflow: visible;
+
       padding-bottom: 0;
+
     }
+
     .category-card {
+
       display: flex;
+
       flex-direction: column;
+
       align-items: center;
+
       justify-content: flex-start;
+
       width: auto;
+
       min-width: 0;
+
       border-color: var(--accent-dark-red);
+
       outline: 3px solid rgba(150, 24, 24, 0.65);
+
       box-shadow:
+
         0 0 0 2px rgba(150, 24, 24, 0.65),
+
         0 0 22px rgba(150, 24, 24, 0.35),
+
         0 0 0 4px rgba(208, 162, 59, 0.22),
+
         0 20px 40px rgba(208, 162, 59, 0.16);
+
     }
+
     .category-card h3 {
+
       min-height: 42px;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       text-align: center;
+
       font-size: 20px;
+
       line-height: 1.1;
+
       margin-bottom: 10px;
+
     }
+
     .category-card > img {
+
       width: 100%;
+
       height: auto;
+
       aspect-ratio: 1 / 1;
+
       object-fit: cover;
+
       object-position: center;
+
       background: rgba(7, 17, 31, 0.9);
+
       padding: 4px;
+
     }
+
     .category-card .see-more-button {
+
       margin-top: 10px;
+
       width: 100%;
+
       max-width: none;
+
       min-height: 40px;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       text-align: center;
+
       font-size: 11px;
+
       letter-spacing: 0.03em;
+
       padding: 8px 6px;
+
     }
+
     .see-more-button {
+
       margin-top: 12px;
+
       font-family: Garamond, 'Palatino Linotype', 'Book Antiqua', serif;
+
       border: 3px solid #7a1313;
+
       background: rgba(255, 216, 102, 0.2);
+
       color: #fff8de;
+
       padding: 10px 14px;
+
       border-radius: 10px;
+
       font-size: 13px;
+
       letter-spacing: 0.07em;
+
       font-weight: 800;
+
       cursor: pointer;
+
       box-shadow:
+
         0 0 0 3px #7a1313,
+
         0 0 0 6px #ffffff,
+
         0 0 24px rgba(255, 216, 102, 0.75),
+
         0 0 44px rgba(255, 216, 102, 0.42);
+
     }
+
     .see-more-button:hover {
+
       background: #ffd866;
+
       color: #07111f;
+
       box-shadow:
+
         0 0 0 3px #8f1919,
+
         0 0 0 6px #ffffff,
+
         0 0 30px rgba(255, 216, 102, 0.9),
+
         0 0 52px rgba(255, 216, 102, 0.5);
+
     }
+
     .detail-grid {
+
       margin-top: 24px;
+
       display: none;
+
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
       gap: 18px;
+
     }
+
     .detail-grid.active {
+
       display: grid;
+
     }
+
     .detail-grid .card-item h3 {
+
       font-size: 21px;
+
       min-height: 54px;
+
     }
+
     .detail-grid .card-item img {
+
       height: 210px;
+
       cursor: zoom-in;
+
     }
+
     .recipe-button {
+
       margin-top: 12px;
+
       border: 2px solid #ffd866;
+
       background: rgba(255, 216, 102, 0.1);
+
       color: var(--text-light);
+
       padding: 10px 12px;
+
       border-radius: 10px;
+
       font-size: 12px;
+
       letter-spacing: 0.08em;
+
       font-weight: 800;
+
       cursor: pointer;
+
       width: 100%;
+
       box-shadow:
+
         0 0 0 4px var(--accent-dark-red),
+
         0 0 0 8px #ffffff,
+
         0 0 20px var(--accent-red-glow);
+
     }
+
     .recipe-button:hover {
+
       background: #ffd866;
+
       color: #07111f;
+
       box-shadow:
+
         0 0 0 4px #7a1313,
+
         0 0 0 8px #ffffff,
+
         0 0 26px rgba(170, 26, 26, 0.55);
+
     }
+
     .addons-list-card {
+
       text-align: left;
+
     }
+
     .addons-two-column-list {
+
       margin: 8px 0 0;
+
       padding-left: 20px;
+
       columns: 2;
+
       column-gap: 32px;
+
       list-style: disc;
+
     }
+
     .addons-two-column-list li {
+
       margin-bottom: 8px;
+
       break-inside: avoid;
+
     }
+
     .image-lightbox,
+
     .recipe-modal {
+
       position: fixed;
+
       inset: 0;
+
       display: none;
+
       align-items: center;
+
       justify-content: center;
+
       background: rgba(0, 0, 0, 0.86);
+
       z-index: 10000;
+
       padding: 22px;
+
     }
+
     .image-lightbox.active,
+
     .recipe-modal.active {
+
       display: flex;
+
     }
+
     .study-overlay {
+
       background:
+
         radial-gradient(circle at 20% 15%, rgba(255, 216, 102, 0.22), transparent 45%),
+
         radial-gradient(circle at 88% 10%, rgba(122, 19, 19, 0.28), transparent 40%),
+
         rgba(2, 8, 20, 0.94);
+
       align-items: flex-start;
+
       overflow-y: auto;
+
       padding: 32px 20px;
+
     }
+
     .study-overlay-panel {
+
       position: relative;
+
       width: min(1240px, 100%);
+
       margin: 0 auto;
+
       border-radius: 28px;
+
       border: 2px solid rgba(255, 216, 102, 0.55);
+
       background:
+
         linear-gradient(160deg, rgba(6, 20, 45, 0.97) 0%, rgba(7, 17, 31, 0.98) 72%),
+
         linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
+
       box-shadow:
+
         0 0 0 3px rgba(122, 19, 19, 0.45),
+
         0 28px 70px rgba(0, 0, 0, 0.58),
+
         0 0 32px rgba(255, 216, 102, 0.22);
+
       padding: 26px 22px 24px;
+
     }
+
     .study-overlay-close {
+
       top: 14px;
+
       right: 14px;
+
       width: 68px !important;
+
       height: 68px !important;
+
       font-size: 40px !important;
+
       line-height: 1;
+
       background: #ffd866;
+
       color: #07111f;
+
       border: 2px solid rgba(122, 19, 19, 0.8);
+
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+
       z-index: 2;
+
     }
+
     .study-overlay-note {
+
       position: absolute;
+
       top: 48px;
+
       right: 36px;
+
       transform: translateY(-50%);
+
       margin: 0;
+
       text-align: center;
+
       font-size: 8.1px;
+
       letter-spacing: 0.1em;
+
       color: #fff4cf;
+
       font-weight: 800;
+
       text-transform: uppercase;
+
       background: rgba(122, 19, 19, 0.45);
+
       border: 1px solid rgba(255, 216, 102, 0.65);
+
       border-radius: 999px;
+
       padding: 3.6px 8.1px;
+
       width: fit-content;
+
       white-space: nowrap;
+
     }
+
     .study-overlay h2 {
+
       margin: 0;
+
       text-align: center;
+
       color: #ffd866;
+
       letter-spacing: 0.1em;
+
       text-transform: uppercase;
+
       font-size: clamp(28px, 4vw, 44px);
+
     }
+
     .study-overlay p {
+
       margin: 10px auto 18px;
+
       max-width: 840px;
+
       text-align: center;
+
       color: #d6e2ff;
+
       font-weight: 700;
+
       letter-spacing: 0.04em;
+
       text-transform: uppercase;
+
       font-size: 15px;
+
     }
+
     .study-overlay .flash-card-face {
+
       border-color: #ffd866;
+
       background:
+
         linear-gradient(180deg, rgba(10, 34, 72, 0.96) 0%, rgba(8, 26, 54, 0.98) 100%),
+
         linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+
       box-shadow:
+
         0 0 0 3px rgba(122, 19, 19, 0.4),
+
         0 0 26px rgba(255, 216, 102, 0.25),
+
         0 22px 48px rgba(0,0,0,0.48);
+
     }
+
     .study-overlay .flash-answer-name,
+
     .study-overlay .flash-card-front h3,
+
     .study-overlay .flash-card-back h3 {
+
       color: #ffd866;
+
     }
+
     .study-overlay .flash-ingredients {
+
       color: #e6eeff;
+
     }
+
     .study-overlay .flash-answer-label {
+
       color: #f0c0c0;
+
     }
+
     .study-overlay .flash-flip-button {
+
       background: linear-gradient(180deg, #a51d1d, #7a1313);
+
       border-color: #ffd866;
+
       color: #fff6dc;
+
     }
+
     .study-overlay .flash-flip-button:hover,
+
     .study-overlay .flash-flip-button:focus-visible {
+
       background: #ffd866;
+
       color: #07111f;
+
     }
+
     .image-lightbox-content {
+
       position: relative;
+
       max-width: min(92vw, 1100px);
+
       max-height: min(90vh, 860px);
+
       padding: 16px;
+
       border-radius: 20px;
+
       background: rgba(7, 17, 31, 0.95);
+
       border: 2px solid #ffd866;
+
     }
+
     .image-lightbox-content img {
+
       display: block;
+
       width: auto;
+
       max-width: 100%;
+
       max-height: min(82vh, 760px);
+
       border-radius: 14px;
+
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+
     }
+
     .modal-close {
+
       position: absolute;
+
       top: -14px;
+
       right: -14px;
+
       width: 38px;
+
       height: 38px;
+
       border-radius: 50%;
+
       border: none;
+
       cursor: pointer;
+
       font-size: 22px;
+
       font-weight: 900;
+
       background: #ffd866;
+
       color: #07111f;
+
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+
     }
+
     .recipe-card {
+
       position: relative;
+
       width: min(680px, 96vw);
+
       min-height: 330px;
+
       padding: 30px 30px 90px;
+
       border-radius: 24px;
+
       background: linear-gradient(180deg, #ffe6a1 0%, #f6c85f 100%);
+
       border: 2px solid rgba(0, 0, 0, 0.2);
+
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+
       color: #0f3c7a;
+
     }
+
     .recipe-card h3 {
+
       margin: 0 0 14px;
+
       font-size: 28px;
+
       letter-spacing: 0.08em;
+
       text-transform: uppercase;
+
       color: #0f3c7a;
+
     }
+
     .recipe-card p {
+
       margin: 0;
+
       font-size: 20px;
+
       line-height: 1.65;
+
       color: #0f3c7a;
+
     }
+
     .recipe-list {
+
       margin: 0;
+
       padding-left: 26px;
+
       color: #0f3c7a;
+
       font-size: 20px;
+
       line-height: 1.65;
+
     }
+
     .recipe-list li {
+
       margin-bottom: 4px;
+
     }
+
     .recipe-list.two-column {
+
       columns: 2;
+
       column-gap: 28px;
+
     }
+
     .recipe-list.two-column li {
+
       break-inside: avoid;
+
     }
+
     .recipe-logo {
+
       position: absolute;
+
       right: 18px;
+
       bottom: 14px;
+
       width: 224px;
+
       height: 224px;
+
       object-fit: contain;
+
       border-radius: 16px;
+
       border: 1px solid rgba(15, 60, 122, 0.24);
+
       background: rgba(255, 255, 255, 0.35);
+
     }
+
     .recipe-card.addons-mode {
+
       padding-right: 150px;
+
     }
+
     .recipe-card.addons-mode .recipe-logo {
+
       width: 92px;
+
       height: 92px;
+
       right: 14px;
+
       bottom: 12px;
+
     }
+
     .button-row {
+
       display: flex;
+
       flex-wrap: wrap;
+
       gap: 12px;
+
       margin-top: 20px;
+
     }
+
     .menu-descriptions-list {
+
       margin-top: 24px;
+
       display: grid;
+
       gap: 14px;
+
     }
+
     .description-category {
+
       font-family: var(--font-display);
+
       font-size: 26px;
+
       font-weight: 900;
+
       text-transform: uppercase;
+
       letter-spacing: 0.12em;
+
       color: var(--accent-2);
+
       margin-top: 18px;
+
       border-bottom: 2px solid var(--border);
+
       padding-bottom: 8px;
+
     }
+
     .menu-description-item {
+
       position: relative;
+
       background: rgba(242, 201, 107, 0.08);
+
       border: 2px solid #d0a23b;
+
       border-radius: 18px;
+
       padding: 18px 20px;
+
       color: var(--text-light);
+
       font-size: 15px;
+
       line-height: 1.6;
+
       box-shadow:
+
         0 0 16px rgba(150, 24, 24, 0.22),
+
         0 12px 28px rgba(0, 0, 0, 0.2);
+
       padding-bottom: 56px;
+
     }
+
     .menu-description-item strong {
+
       display: block;
+
       margin-bottom: 8px;
+
       color: #fff7da;
+
       font-size: 16px;
+
       letter-spacing: 0.08em;
+
     }
+
     .view-item-button {
+
       position: absolute;
+
       right: 18px;
+
       bottom: 18px;
+
       display: inline-block;
+
       background: #ffd866;
+
       color: #07111f;
+
       border: 3px solid #ffd866;
+
       padding: 8px 14px;
+
       border-radius: 10px;
+
       font-size: 13px;
+
       font-weight: 800;
+
       letter-spacing: 0.05em;
+
       cursor: pointer;
+
       transition: transform 0.2s ease, background 0.2s ease;
+
       box-shadow:
+
         0 0 0 4px var(--accent-dark-red),
+
         0 0 0 8px #ffffff,
+
         0 0 22px var(--accent-red-glow);
+
     }
+
     .view-item-button:hover {
+
       transform: translateY(-1px);
+
       background: #ffe8ab;
+
       box-shadow:
+
         0 0 0 4px #7a1313,
+
         0 0 0 8px #ffffff,
+
         0 0 30px rgba(170, 26, 26, 0.58);
+
     }
+
     .food-subtabs {
+
       display: flex;
+
       flex-wrap: wrap;
+
       gap: 10px;
+
       margin: 20px 0 10px;
+
     }
+
     .food-subtab {
+
       border: 2px solid #ffd866;
+
       background: rgba(16, 36, 61, 0.9);
+
       color: var(--text-light);
+
       padding: 10px 16px;
+
       border-radius: 999px;
+
       font-weight: 700;
+
       letter-spacing: 0.08em;
+
       cursor: pointer;
+
       box-shadow:
+
         0 0 12px rgba(150, 24, 24, 0.18),
+
         0 0 14px rgba(255, 216, 102, 0.18);
+
     }
+
     .food-subtab.active {
+
       background: #ffd866;
+
       color: #07111f;
+
       box-shadow: 0 0 20px rgba(255, 216, 102, 0.35);
+
     }
+
     .button-row a {
+
       font-family: var(--font-display);
+
       text-decoration: none;
+
       padding: 12px 18px;
+
       border: 2px solid var(--accent);
+
       background: rgba(208, 162, 59, 0.12);
+
       color: var(--text-light);
+
       font-weight: 700;
+
       border-radius: 10px;
+
     }
+
     .button-row a:hover {
+
       background: var(--accent);
+
       color: #07111f;
+
     }
-    .embedded-menu-frame {
-      width: 100%;
-      min-height: 760px;
-      border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      background: #07111f;
-      overflow: hidden;
-      margin-top: 18px;
+
+    .food-show-row {
+
+      justify-content: center;
+
     }
-    .embedded-menu-frame iframe {
-      width: 100%;
-      height: 100%;
-      min-height: 760px;
-      border: none;
-      border-radius: 24px;
-      display: block;
-      background: #07111f;
-    }
-    .embedded-menu-fallback {
-      margin-top: 16px;
-      color: var(--text-muted);
-      font-size: 16px;
-    }
-    .embedded-menu-fallback a {
-      color: var(--accent-2);
-      text-decoration: underline;
-    }
-    .practice-test-list {
-      margin-top: 18px;
-      display: grid;
-      gap: 12px;
-    }
-    .practice-test-item {
-      display: flex;
+
+    .food-show-launch {
+
+      display: inline-flex;
+
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      background: rgba(242, 201, 107, 0.08);
-      box-shadow:
-        0 0 14px rgba(150, 24, 24, 0.16),
-        0 10px 22px rgba(0, 0, 0, 0.18);
-    }
-    .practice-test-item label {
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--text-light);
+
+      justify-content: center;
+
+      width: min(100%, 860px);
+
+      min-height: 74px;
+
+      padding: 18px 24px;
+
+      border-radius: 16px;
+
+      border: 3px solid #ffcc33;
+
+      outline: 3px solid #8e0f0f;
+
+      text-decoration: none;
+
       text-transform: uppercase;
-    }
-    .practice-test-item select {
-      min-width: 150px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 2px solid #d0a23b;
-      background: #10243d;
-      color: var(--text-light);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      outline: none;
-    }
-    .practice-test-item select:focus {
-      border-color: #ffd866;
-      box-shadow: 0 0 0 3px rgba(255, 216, 102, 0.2);
-    }
-    .practice-test-item select.correct {
-      border-color: #30d88a;
-      background: rgba(48, 216, 138, 0.14);
-    }
-    .practice-test-item select.incorrect {
-      border-color: #d43636;
-      background: rgba(212, 54, 54, 0.16);
-    }
-    .missing-ingredient-item {
-      display: block;
-    }
-    .missing-ingredient-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      line-height: 1.6;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-light);
-    }
-    .missing-ingredient-title {
-      display: inline-block;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: calc(28px * var(--font-scale));
+
+      letter-spacing: 0.12em;
+
+      font-family: var(--font-display);
+
+      font-size: 20px;
+
       font-weight: 900;
-      letter-spacing: 0.06em;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-    .missing-ingredient-line select {
-      min-width: 150px;
-    }
-    .practice-test-actions {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .practice-test-button {
-      border: 2px solid #ffd866;
-      background: rgba(208, 162, 59, 0.2);
-      color: var(--text-light);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      cursor: pointer;
+
+      color: #fff8d6;
+
+      background: linear-gradient(90deg, #3a0000 0%, #651010 38%, #8f2a0a 62%, #e0a71c 86%, #ffd866 100%);
+
       box-shadow:
-        0 0 12px rgba(150, 24, 24, 0.2),
-        0 10px 22px rgba(0, 0, 0, 0.2);
+
+        0 0 0 2px rgba(255, 217, 102, 0.35),
+
+        0 0 28px rgba(142, 15, 15, 0.45),
+
+        0 16px 36px rgba(0, 0, 0, 0.35);
+
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
     }
-    .practice-test-button:hover {
-      background: #ffd866;
-      color: #07111f;
+
+    .food-show-launch:hover {
+
+      transform: translateY(-2px);
+
+      filter: brightness(1.06);
+
+      box-shadow:
+
+        0 0 0 2px rgba(255, 217, 102, 0.45),
+
+        0 0 32px rgba(142, 15, 15, 0.55),
+
+        0 20px 42px rgba(0, 0, 0, 0.38);
+
+      color: #fffce8;
+
     }
-    .practice-test-feedback {
-      margin-top: 14px;
+
+    .embedded-menu-frame {
+
+      width: 100%;
+
+      min-height: 760px;
+
+      border-radius: 24px;
+
+      border: 1px solid rgba(255, 255, 255, 0.16);
+
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+      background: #07111f;
+
+      overflow: hidden;
+
+      margin-top: 18px;
+
+    }
+
+    .embedded-menu-frame iframe {
+
+      width: 100%;
+
+      height: 100%;
+
+      min-height: 760px;
+
+      border: none;
+
+      border-radius: 24px;
+
+      display: block;
+
+      background: #07111f;
+
+    }
+
+    .embedded-menu-fallback {
+
+      margin-top: 16px;
+
+      color: var(--text-muted);
+
       font-size: 16px;
+
+    }
+
+    .embedded-menu-fallback a {
+
+      color: var(--accent-2);
+
+      text-decoration: underline;
+
+    }
+
+    .practice-test-list {
+
+      margin-top: 18px;
+
+      display: grid;
+
+      gap: 12px;
+
+    }
+
+    .practice-test-item {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 14px;
+
+      padding: 14px 16px;
+
+      border: 2px solid var(--border);
+
+      border-radius: 14px;
+
+      background: rgba(242, 201, 107, 0.08);
+
+      box-shadow:
+
+        0 0 14px rgba(150, 24, 24, 0.16),
+
+        0 10px 22px rgba(0, 0, 0, 0.18);
+
+    }
+
+    .practice-test-item label {
+
+      font-weight: 700;
+
+      letter-spacing: 0.05em;
+
       color: var(--text-light);
+
+      text-transform: uppercase;
+
+    }
+
+    .practice-test-item select {
+
+      min-width: 150px;
+
+      padding: 8px 10px;
+
+      border-radius: 10px;
+
+      border: 2px solid #d0a23b;
+
+      background: #10243d;
+
+      color: var(--text-light);
+
+      font-weight: 700;
+
+      letter-spacing: 0.04em;
+
+      outline: none;
+
+    }
+
+    .practice-test-item select:focus {
+
+      border-color: #ffd866;
+
+      box-shadow: 0 0 0 3px rgba(255, 216, 102, 0.2);
+
+    }
+
+    .practice-test-item select.correct {
+
+      border-color: #30d88a;
+
+      background: rgba(48, 216, 138, 0.14);
+
+    }
+
+    .practice-test-item select.incorrect {
+
+      border-color: #d43636;
+
+      background: rgba(212, 54, 54, 0.16);
+
+    }
+
+    .missing-ingredient-item {
+
+      display: block;
+
+    }
+
+    .missing-ingredient-line {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      align-items: center;
+
+      gap: 8px;
+
+      line-height: 1.6;
+
+      font-weight: 700;
+
+      letter-spacing: 0.04em;
+
+      text-transform: uppercase;
+
+      color: var(--text-light);
+
+    }
+
+    .missing-ingredient-title {
+
+      display: inline-block;
+
+      font-family: Georgia, 'Times New Roman', serif;
+
+      font-size: calc(28px * var(--font-scale));
+
+      font-weight: 900;
+
+      letter-spacing: 0.06em;
+
+      text-decoration: underline;
+
+      text-underline-offset: 4px;
+
+    }
+
+    .missing-ingredient-line select {
+
+      min-width: 150px;
+
+    }
+
+    .practice-test-actions {
+
+      margin-top: 18px;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      align-items: center;
+
+    }
+
+    .practice-test-button {
+
+      border: 2px solid #ffd866;
+
+      background: rgba(208, 162, 59, 0.2);
+
+      color: var(--text-light);
+
+      padding: 10px 18px;
+
+      border-radius: 10px;
+
+      font-weight: 800;
+
+      letter-spacing: 0.08em;
+
+      cursor: pointer;
+
+      box-shadow:
+
+        0 0 12px rgba(150, 24, 24, 0.2),
+
+        0 10px 22px rgba(0, 0, 0, 0.2);
+
+    }
+
+    .practice-test-button:hover {
+
+      background: #ffd866;
+
+      color: #07111f;
+
+    }
+
+    .practice-test-feedback {
+
+      margin-top: 14px;
+
+      font-size: 16px;
+
+      color: var(--text-light);
+
       line-height: 1.5;
+
     }
+
+    .practice-test-button.clear-button {
+
+      border-color: #ff9f9f;
+
+      background: rgba(123, 14, 14, 0.35);
+
+    }
+
+    .practice-test-button.clear-button:hover {
+
+      background: #b51b1b;
+
+      color: #fff7da;
+
+    }
+
+    .celebration-overlay {
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 9999;
+
+      pointer-events: none;
+
+      display: none;
+
+      overflow: hidden;
+
+    }
+
+    .celebration-overlay.active {
+
+      display: block;
+
+    }
+
+    .fireworks-layer {
+
+      position: absolute;
+
+      inset: 0;
+
+    }
+
+    .firework {
+
+      position: absolute;
+
+      width: 10px;
+
+      height: 10px;
+
+      transform: translate(-50%, -50%);
+
+    }
+
+    .firework .spark {
+
+      --dx: 0px;
+
+      --dy: 0px;
+
+      --spark-color: #ffd866;
+
+      position: absolute;
+
+      left: 50%;
+
+      top: 50%;
+
+      width: 7px;
+
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: var(--spark-color);
+
+      box-shadow: 0 0 12px var(--spark-color), 0 0 24px var(--spark-color);
+
+      transform: translate(-50%, -50%);
+
+      opacity: 1;
+
+      animation: firework-burst 900ms ease-out forwards;
+
+    }
+
+    @keyframes firework-burst {
+
+      to {
+
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)));
+
+        opacity: 0;
+
+      }
+
+    }
+
+    .congrats-stamp {
+
+      position: absolute;
+
+      left: 50%;
+
+      top: 50%;
+
+      transform: translate(-50%, -50%) scale(3.4) rotate(-11deg);
+
+      opacity: 0;
+
+      padding: 20px 34px;
+
+      border: 8px solid #d31c1c;
+
+      outline: 6px solid #ffd866;
+
+      border-radius: 14px;
+
+      background: rgba(10, 0, 0, 0.8);
+
+      color: #ffd866;
+
+      font-family: var(--font-display);
+
+      font-size: clamp(40px, 7vw, 94px);
+
+      font-weight: 900;
+
+      letter-spacing: 0.1em;
+
+      text-transform: uppercase;
+
+      text-align: center;
+
+      text-shadow: 0 0 20px rgba(255, 216, 102, 0.8), 0 6px 20px rgba(0, 0, 0, 0.45);
+
+      box-shadow:
+
+        0 0 36px rgba(211, 28, 28, 0.65),
+
+        0 0 52px rgba(255, 216, 102, 0.5),
+
+        0 24px 64px rgba(0, 0, 0, 0.55);
+
+    }
+
+    .congrats-stamp.show {
+
+      animation: congrats-slam 1000ms cubic-bezier(0.16, 1.06, 0.34, 1) forwards;
+
+    }
+
+    @keyframes congrats-slam {
+
+      0% {
+
+        transform: translate(-50%, -50%) scale(3.4) rotate(-11deg);
+
+        opacity: 0;
+
+      }
+
+      55% {
+
+        transform: translate(-50%, -50%) scale(0.78) rotate(-4deg);
+
+        opacity: 1;
+
+      }
+
+      72% {
+
+        transform: translate(-50%, -50%) scale(1.12) rotate(-2deg);
+
+      }
+
+      100% {
+
+        transform: translate(-50%, -50%) scale(1) rotate(-3deg);
+
+        opacity: 1;
+
+      }
+
+    }
+
     @media (max-width: 840px) {
+
       .hero h1 { font-size: 54px; }
+
       .tab-button { flex: 1 1 auto; }
+
       .study-overlay-note {
+
         top: 44px;
+
         right: 42px;
+
         font-size: 7.2px;
+
       }
+
     }
+
     @media (max-width: 520px) {
+
       .page { padding: 24px 16px 36px; }
+
       .hero { padding: 28px 18px 26px; }
+
       .hero h1 { font-size: 42px; }
+
       .hero-logo { max-width: 140px; }
+
       .addons-two-column-list { columns: 1; }
+
       .recipe-list.two-column { columns: 1; }
+
       .study-overlay-note {
+
         top: 40px;
+
         right: 34px;
+
         max-width: 160px;
+
         white-space: normal;
+
         text-align: right;
+
         line-height: 1.15;
+
       }
+
     }
+
   </style>
+
 </head>
+
 <body>
+
   <div class="page">
+
     <div class="hero">
+
       <div class="hero-content">
+
         <img class="hero-logo" src="gorologo.jpg" alt="Goro Ramen" />
+
         <p>WELCOME TO GORO RAMEN TRAINING PAGE. HERE YOU WILL FIND ALL THE TOOLS NECESSARY TO SUCCEED AT GORO.</p>
+
       </div>
+
     </div>
+
+
 
     <div class="tab-bar">
+
       <button class="tab-button active" data-tab="menu-descriptions">MENU DESCRIPTIONS</button>
+
       <button class="tab-button" data-tab="food-pics">FOOD PICS</button>
-      <button class="tab-button" data-tab="download-food-presentation">DOWNLOAD FOOD PRESENTATION</button>
+
+      <button class="tab-button" data-tab="download-food-presentation">WATCH FOOD SHOW</button>
+
       <button class="tab-button" data-tab="view-menu">VIEW MENU</button>
+
       <button class="tab-button" data-tab="practice-test">PRACTICE TEST</button>
+
     </div>
+
     <div class="study-bar">
+
       <button class="tab-button study-flash-button" data-tab="study-flash-cards">STUDY FLASH CARDS</button>
+
     </div>
+
+
 
     <div class="tab-content active section-card" id="menu-descriptions">
+
       <h2>MENU DESCRIPTIONS</h2>
+
       <p>USE THIS SECTION TO REVIEW EVERY FOOD PICS RECIPE BUILD. CLICK VIEW ITEM TO OPEN THE MATCHING FOOD PHOTO.</p>
+
       <div class="menu-descriptions-list">
+
         <div class="description-category">RAMEN BOWLS</div>
+
         <div class="menu-description-item"><strong>YASAI RAMEN</strong> - Flavored Oil, Shoyu, Vegan Broth, Fried Tofu, Roasted Tomato, Green Onion, Mushrooms, Fried Shallots, Ramen Noodles.<button class="view-item-button" data-recipe="yasai" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>SPICY MISO RAMEN</strong> - Flavored Oil, Shio Tare, Spicy Miso Paste, Tori Paitan Broth, Pork Meatballs, Ajitama, Menma, Corn, Green Onion, Ramen Noodles.<button class="view-item-button" data-recipe="spicy-miso" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>BATTLESHIP CURRY</strong> - Shio Tare, Curry Sauce, Tori Paitan Broth, Curry Oil, Benishoga, Ajitama, Chicken Meatballs, Green Onion, Ramen Noodles.<button class="view-item-button" data-recipe="battleship-curry" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>BIRRIA RAMEN</strong> - Flavored Oil, Shoyu, Birria Broth, Birria Brisket, Ajitama, Pickled Red Onions, Fried Shallots, Cilantro, Green Onion, Togarashi Lime, Ramen Noodles.<button class="view-item-button" data-recipe="birria" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>CHILLED RAMEN</strong> - Surimi, Shrimp, Mustard Greens, Fried Shallots, Sesame Dressing, Chilled Ramen Noodles, Green Onions.<button class="view-item-button" data-recipe="chilled" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>GREEN CHILE RAMEN</strong> - Shio Tare, Green Chile Miso, Serrano Oil, Tori Paitan Broth, Roasted Tomato, Ajitama, Fried Pork Belly, Green Onions, Bean Sprouts, Shishito Peppers, Ramen Noodles.<button class="view-item-button" data-recipe="green-chile" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>TORI PAITAN</strong> - Flavored Oil, Shio Tare, Tori Paitan Broth, Pork Belly, Ajitama, Green Onion, Fried Garlic, Menma, Ramen Noodles.<button class="view-item-button" data-recipe="tori-paitan" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>KID RAMEN</strong> - Flavored Oil, Shio Tare, Tori Paitan Broth, Ramen Noodles.<button class="view-item-button" data-recipe="kid" type="button">VIEW ITEM</button></div>
 
+
+
         <div class="description-category">SHAREABLES</div>
+
         <div class="menu-description-item"><strong>EDAMAME</strong> - Edamame, Salt, Hot Honey Sauce, Fried Garlic.<button class="view-item-button" data-recipe="shareables-edamame" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>KARA-AGE</strong> - Chicken Kara-age, Pickled Cucumbers, Smoked Salt, Togarashi Lemon.<button class="view-item-button" data-recipe="shareables-karaage" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>GYOZA</strong> - 5 piece or 10 piece, Chili Vinegar.<button class="view-item-button" data-recipe="shareables-gyoza" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>TOKYO HOT CHICKEN</strong> - Chicken Drumsticks, Fried Onions, Tokyo Hot Oil, Green Onions, Pickled Daikon.<button class="view-item-button" data-recipe="shareables-tokyo-hot-chicken" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>BRUSSEL SPROUTS</strong> - Brussel Sprouts, Yuzu Vinaigrette, Red Beets, Fried Onions, Mint, Pickled Fresnos.<button class="view-item-button" data-recipe="shareables-brussel-sprouts" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>ASIAN SALAD</strong> - Romaine Lettuce, Pickled Red Onion, Asian Dressing, Cilantro, Fried Shallots, Mint, Mushroom Sauce, Fried Noodles.<button class="view-item-button" data-recipe="shareables-asian-salad" type="button">VIEW ITEM</button></div>
 
+
+
         <div class="description-category">NIKUMAN</div>
+
         <div class="menu-description-item"><strong>COCONUT SHRIMP NIKUMAN</strong> - 2 Steamed Buns, 1.5 oz Togarashi Mayo, Coconut Shrimp, Cilantro, Pickled Red Cabbage.<button class="view-item-button" data-recipe="nikuman-coconut-shrimp" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>PORK BELLY NIKUMAN</strong> - Steamed Buns, Plum Sauce, Pork Belly, Pickled Cucumber, Green Onion.<button class="view-item-button" data-recipe="nikuman-pork-belly" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>TOFU NIKUMAN</strong> - Steamed Buns, Fried Tofu, Mustard Greens, Green Onion, Fried Onions, Mushroom Sauce.<button class="view-item-button" data-recipe="nikuman-tofu" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>CHICKEN NIKUMAN</strong> - Steamed Buns, Gochujang Sauce, Pickled Daikon, Green Onion, Fried Chicken.<button class="view-item-button" data-recipe="nikuman-chicken" type="button">VIEW ITEM</button></div>
 
+
+
         <div class="description-category">DESSERT</div>
+
         <div class="menu-description-item"><strong>VANILLA BEAN ICE CREAM</strong> - Vanilla Bean Ice Cream, Strawberry Coulis.<button class="view-item-button" data-recipe="dessert-vanilla-bean" type="button">VIEW ITEM</button></div>
+
         <div class="menu-description-item"><strong>BLACK SESAME ICE CREAM</strong> - Black Sesame Ice Cream, Sesame Brittle.<button class="view-item-button" data-recipe="dessert-black-sesame" type="button">VIEW ITEM</button></div>
+
       </div>
+
     </div>
+
+
 
     <div class="tab-content section-card" id="food-pics">
+
       <h2>FOOD PICS</h2>
+
       <div class="card-grid food-category-grid">
+
         <div class="card-item category-card" data-food-group="ramen">
+
           <h3>RAMEN BOWLS</h3>
+
           <img src="1.jpg" alt="Ramen Bowls" />
+
           <button class="see-more-button" data-target="ramen-bowl-details" type="button">CLICK TO VIEW ALL RAMEN BOWLS</button>
+
         </div>
+
         <div class="card-item category-card" data-food-group="sharebles">
+
           <h3>SHAREABLES</h3>
+
           <img src="shareables2.jpg" alt="Shareables" />
+
           <button class="see-more-button" data-target="shareables-details" type="button">CLICK TO VIEW ALL SHAREABLES</button>
+
         </div>
+
         <div class="card-item category-card" data-food-group="nikuman">
+
           <h3>NIKUMAN</h3>
+
           <img src="nik1.jpg" alt="Nikuman" />
+
           <button class="see-more-button" data-target="nikuman-details" type="button">CLICK TO VIEW ALL NIKUMAN</button>
+
         </div>
+
         <div class="card-item category-card" data-food-group="dessert">
+
           <h3>DESSERT</h3>
+
           <img src="blk.jpg" alt="Dessert" />
+
           <button class="see-more-button" data-target="dessert-details" type="button">CLICK TO VIEW ALL DESSERTS</button>
+
         </div>
+
         <div class="card-item category-card" data-food-group="addons">
+
           <h3>ADD-ONS</h3>
+
           <img src="add.jpg" alt="Add-ons" />
+
           <button class="see-more-button" data-target="addons-details" type="button">CLICK TO VIEW ALL ADD-ONS</button>
+
         </div>
+
       </div>
+
       <div class="detail-grid" id="ramen-bowl-details">
+
         <div class="card-item">
+
           <h3>YASAI RAMEN</h3>
+
           <img src="yasai.jpg" alt="Yasai Ramen" />
+
           <button class="recipe-button" data-recipe="yasai" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>SPICY MISO RAMEN</h3>
+
           <img src="spicy.jpg" alt="Spicy Miso Ramen" />
+
           <button class="recipe-button" data-recipe="spicy-miso" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>BATTLESHIP CURRY</h3>
+
           <img src="curry.jpg" alt="Battleship Curry" />
+
           <button class="recipe-button" data-recipe="battleship-curry" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>BIRRIA RAMEN</h3>
+
           <img src="birria.jpg" alt="Birria Ramen" />
+
           <button class="recipe-button" data-recipe="birria" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>CHILLED RAMEN</h3>
+
           <img src="chilled.jpg" alt="Chilled Ramen" />
+
           <button class="recipe-button" data-recipe="chilled" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>GREEN CHILE RAMEN</h3>
+
           <img src="greenramen.jpg" alt="Green Chile Ramen" />
+
           <button class="recipe-button" data-recipe="green-chile" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>TORI PAITAN</h3>
+
           <img src="tori.jpg" alt="Tori Paitan" />
+
           <button class="recipe-button" data-recipe="tori-paitan" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>KID RAMEN</h3>
+
           <img src="kid.jpg" alt="Kid Ramen" />
+
           <button class="recipe-button" data-recipe="kid" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
       </div>
+
       <div class="detail-grid" id="shareables-details">
+
         <div class="card-item">
+
           <h3>EDAMAME</h3>
+
           <img src="edamame.jpg" alt="Edamame" />
+
           <button class="recipe-button" data-recipe="shareables-edamame" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>KARA-AGE</h3>
+
           <img src="karaage.jpg" alt="Kara-age" />
+
           <button class="recipe-button" data-recipe="shareables-karaage" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>GYOZA</h3>
+
           <img src="gyoza.jpg" alt="Gyoza" />
+
           <button class="recipe-button" data-recipe="shareables-gyoza" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>TOKYO HOT CHICKEN</h3>
+
           <img src="tokye.jpg" alt="Tokyo Hot Chicken" />
+
           <button class="recipe-button" data-recipe="shareables-tokyo-hot-chicken" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>BRUSSEL SPROUTS</h3>
+
           <img src="brussel.jpg" alt="Brussel Sprouts" />
+
           <button class="recipe-button" data-recipe="shareables-brussel-sprouts" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>ASIAN SALAD</h3>
+
           <img src="salad.jpg" alt="Asian Salad" />
+
           <button class="recipe-button" data-recipe="shareables-asian-salad" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
       </div>
+
       <div class="detail-grid" id="nikuman-details">
+
         <div class="card-item">
+
           <h3>COCONUT SHRIMP NIKUMAN</h3>
+
           <img src="coconut.jpg" alt="Coconut Shrimp Nikuman" />
+
           <button class="recipe-button" data-recipe="nikuman-coconut-shrimp" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>PORK BELLY NIKUMAN</h3>
+
           <img src="proknik.jpg" alt="Pork Belly Nikuman" />
+
           <button class="recipe-button" data-recipe="nikuman-pork-belly" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>TOFU NIKUMAN</h3>
+
           <img src="tofu.jpg" alt="Tofu Nikuman" />
+
           <button class="recipe-button" data-recipe="nikuman-tofu" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>CHICKEN NIKUMAN</h3>
+
           <img src="chickennik.jpg" alt="Chicken Nikuman" />
+
           <button class="recipe-button" data-recipe="nikuman-chicken" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
       </div>
+
       <div class="detail-grid" id="dessert-details">
+
         <div class="card-item">
+
           <h3>VANILLA BEAN ICE CREAM</h3>
+
           <img src="vanilla.jpg" alt="Vanilla Bean Ice Cream" />
+
           <button class="recipe-button" data-recipe="dessert-vanilla-bean" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
         <div class="card-item">
+
           <h3>BLACK SESAME ICE CREAM</h3>
+
           <img src="black.jpg" alt="Black Sesame Ice Cream" />
+
           <button class="recipe-button" data-recipe="dessert-black-sesame" type="button">VIEW DESCRIPTION</button>
+
         </div>
+
       </div>
+
       <div class="detail-grid" id="addons-details">
+
         <div class="card-item addons-list-card">
+
           <h3>ADD-ONS</h3>
+
           <ul class="addons-two-column-list">
+
             <li>Spicy Pork Meatballs</li>
+
             <li>Chicken Meatballs</li>
+
             <li>Seasoned Shrimp</li>
+
             <li>Chicken Confit</li>
+
             <li>Charred Pork Belly</li>
+
             <li>Crispy Tofu</li>
+
             <li>Kaedama (extra noodles)</li>
+
             <li>Jumbo Garlic Chili Bomb</li>
+
             <li>House Garlic Chili Bomb</li>
+
             <li>Beni Shoga (pickled ginger)</li>
+
             <li>Roasted Tomato</li>
+
             <li>Pickled Mustard Greens</li>
+
             <li>Pickled Daikon</li>
+
             <li>Roasted Corn</li>
+
             <li>Negi (green onion)</li>
+
             <li>Goma (sesame)</li>
+
             <li>Kurogoma (black sesame)</li>
+
             <li>Crispy Shallots</li>
+
             <li>Crispy Garlic</li>
+
             <li>Roasted Garlic Miso</li>
+
             <li>Ajitama (soft boiled egg)</li>
+
             <li>Menma (bamboo shoots)</li>
+
             <li>Mushrooms</li>
+
             <li>Shishito Peppers</li>
+
           </ul>
+
         </div>
+
       </div>
+
     </div>
+
+
 
     <div class="tab-content section-card" id="download-food-presentation">
-      <h2>DOWNLOAD FOOD PRESENTATION</h2>
-      <div class="button-row">
-        <a href="BP GORO TRAINING STUFF/GORO FOOD PIC TRAINING GUIDE.pptx" download="GORO FOOD PIC TRAINING GUIDE.pptx">DOWNLOAD PRESENTATION</a>
+
+      <div class="button-row food-show-row">
+
+        <a class="food-show-launch" href="https://onedrive.live.com/view.aspx?resid=3C846E5E8D05F957!sfe776ef89cfc4608955531829ea8a0d5&cid=3c846e5e8d05f957&app=PowerPoint" target="_blank" rel="noopener noreferrer">CLICK HERE TO VIEW FOOD SHOW</a>
+
       </div>
+
     </div>
+
+
 
     <div class="tab-content section-card" id="view-menu">
+
       <h2>VIEW MENU</h2>
+
       <p>VIEW THE GORO RAMEN MENU DIRECTLY BELOW WITHOUT LEAVING THIS TRAINING PAGE.</p>
+
       <div class="embedded-menu-frame">
+
         <iframe src="https://www.gororamen.com/menu" title="Goro Ramen Menu"></iframe>
+
       </div>
+
       <p class="embedded-menu-fallback">If the menu does not appear, <a href="https://www.gororamen.com/menu" target="_blank" rel="noopener noreferrer">click here to open it in a new tab</a>.</p>
+
     </div>
+
+
 
     <div class="tab-content section-card" id="study-flash-cards">
+
       <h2>STUDY FLASH CARDS</h2>
+
       <p>INGREDIENTS ARE SHOWN FIRST. CLICK FLIP FOR ANSWER TO REVEAL THE FOOD ITEM NAME.</p>
+
       <div class="study-flash-grid" id="studyFlashCardGrid">
+
       </div>
+
     </div>
+
+
 
     <div class="tab-content section-card" id="practice-test">
+
       <h2>PRACTICE TEST</h2>
+
       <p>DO THESE ITEMS GET SHIO OR SHOYU ?</p>
+
       <div class="practice-test-list" id="shio-shoyu-test">
+
         <div class="practice-test-item">
+
           <label for="shio-shoyu-kids-ramen">KIDS RAMEN</label>
+
           <select id="shio-shoyu-kids-ramen" data-answer="SHIO">
+
             <option value="">SELECT</option>
+
             <option value="SHIO">SHIO</option>
+
             <option value="SHOYU">SHOYU</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="shio-shoyu-yasai-ramen">YASAI RAMEN</label>
+
           <select id="shio-shoyu-yasai-ramen" data-answer="SHOYU">
+
             <option value="">SELECT</option>
+
             <option value="SHIO">SHIO</option>
+
             <option value="SHOYU">SHOYU</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="shio-shoyu-green-chile-ramen">GREEN CHILE RAMEN</label>
+
           <select id="shio-shoyu-green-chile-ramen" data-answer="SHIO">
+
             <option value="">SELECT</option>
+
             <option value="SHIO">SHIO</option>
+
             <option value="SHOYU">SHOYU</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="shio-shoyu-battleship-curry-ramen">BATTLESHIP CURRY RAMEN</label>
+
           <select id="shio-shoyu-battleship-curry-ramen" data-answer="SHIO">
+
             <option value="">SELECT</option>
+
             <option value="SHIO">SHIO</option>
+
             <option value="SHOYU">SHOYU</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="shio-shoyu-tori-paitan">TORI PAITAN</label>
+
           <select id="shio-shoyu-tori-paitan" data-answer="SHIO">
+
             <option value="">SELECT</option>
+
             <option value="SHIO">SHIO</option>
+
             <option value="SHOYU">SHOYU</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="shio-shoyu-birria-ramen">BIRRIA RAMEN</label>
+
           <select id="shio-shoyu-birria-ramen" data-answer="SHOYU">
+
             <option value="">SELECT</option>
+
             <option value="SHIO">SHIO</option>
+
             <option value="SHOYU">SHOYU</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="shio-shoyu-spicy-miso-ramen">SPICY MISO RAMEN</label>
+
           <select id="shio-shoyu-spicy-miso-ramen" data-answer="SHIO">
+
             <option value="">SELECT</option>
+
             <option value="SHIO">SHIO</option>
+
             <option value="SHOYU">SHOYU</option>
+
           </select>
+
         </div>
+
       </div>
+
       <p style="margin-top: 22px;">PICK THE CORRECT SAUCE ON THE FOLLOWING ITEMS</p>
+
       <div class="practice-test-list" id="sauce-test">
+
         <div class="practice-test-item">
+
           <label for="sauce-edamame">EDAMAME</label>
+
           <select id="sauce-edamame" data-answer="HOT HONEY SAUCE">
+
             <option value="">SELECT</option>
+
             <option value="GOCHUJANG SAUCE">GOCHUJANG SAUCE</option>
+
             <option value="TOKYO HOT OIL">TOKYO HOT OIL</option>
+
             <option value="MUSHROOM SAUCE">MUSHROOM SAUCE</option>
+
             <option value="PLUM SAUCE">PLUM SAUCE</option>
+
             <option value="HOT HONEY SAUCE">HOT HONEY SAUCE</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="sauce-chicken-nikuman">CHICKEN NIKUMAN</label>
+
           <select id="sauce-chicken-nikuman" data-answer="GOCHUJANG SAUCE">
+
             <option value="">SELECT</option>
+
             <option value="GOCHUJANG SAUCE">GOCHUJANG SAUCE</option>
+
             <option value="HOT HONEY SAUCE">HOT HONEY SAUCE</option>
+
             <option value="PLUM SAUCE">PLUM SAUCE</option>
+
             <option value="TOGARASHI MAYO">TOGARASHI MAYO</option>
+
             <option value="TOKYO HOT OIL">TOKYO HOT OIL</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="sauce-tofu-nikuman">TOFU NIKUMAN</label>
+
           <select id="sauce-tofu-nikuman" data-answer="MUSHROOM SAUCE">
+
             <option value="">SELECT</option>
+
             <option value="GOCHUJANG SAUCE">GOCHUJANG SAUCE</option>
+
             <option value="HOT HONEY SAUCE">HOT HONEY SAUCE</option>
+
             <option value="PLUM SAUCE">PLUM SAUCE</option>
+
             <option value="MUSHROOM SAUCE">MUSHROOM SAUCE</option>
+
             <option value="TOGARASHI MAYO">TOGARASHI MAYO</option>
+
             <option value="TOKYO HOT OIL">TOKYO HOT OIL</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="sauce-coconut-shrimp-nikuman">COCONUT SHRIMP NIKUMAN</label>
+
           <select id="sauce-coconut-shrimp-nikuman" data-answer="TOGARASHI MAYO">
+
             <option value="">SELECT</option>
+
             <option value="PLUM SAUCE">PLUM SAUCE</option>
+
             <option value="KOREAN CHILI SAUCE">KOREAN CHILI SAUCE</option>
+
             <option value="TOGARASHI MAYO">TOGARASHI MAYO</option>
+
             <option value="GOCHUJANG SAUCE">GOCHUJANG SAUCE</option>
+
             <option value="CHINESE SPICY MUSTARD">CHINESE SPICY MUSTARD</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="sauce-pork-belly-nikuman">PORK BELLY NIKUMAN</label>
+
           <select id="sauce-pork-belly-nikuman" data-answer="PLUM SAUCE">
+
             <option value="">SELECT</option>
+
             <option value="TOGARASHI MAYO">TOGARASHI MAYO</option>
+
             <option value="SPICY MISO PASTE">SPICY MISO PASTE</option>
+
             <option value="PLUM SAUCE">PLUM SAUCE</option>
+
             <option value="MUSHROOM SAUCE">MUSHROOM SAUCE</option>
+
             <option value="YASAI SAUCE">YASAI SAUCE</option>
+
           </select>
+
         </div>
+
       </div>
+
       <p style="margin-top: 22px;">FILL IN THE MISSING INGREDIENT</p>
+
       <div class="practice-test-list" id="missing-ingredient-test">
+
         <div class="practice-test-item missing-ingredient-item">
+
           <div class="missing-ingredient-line">
+
             <span class="missing-ingredient-title">BRUSSEL SPROUTS</span> - BRUSSEL SPROUTS, BEETS, MINT,
+
             <select id="missing-brussel-vinaigrette" data-answer="YUZU">
+
               <option value="">SELECT</option>
+
               <option value="HERBAL">HERBAL</option>
+
               <option value="CHAMPAGNE">CHAMPAGNE</option>
+
               <option value="YUZU">YUZU</option>
+
               <option value="ASIAN">ASIAN</option>
+
               <option value="CITRUS">CITRUS</option>
+
             </select>
+
             VINAIGRETTE, PICKLED
+
             <select id="missing-brussel-pickle" data-answer="FRESNOS">
+
               <option value="">SELECT</option>
+
               <option value="Jalapenos">Jalapenos</option>
+
               <option value="Fresnos">Fresnos</option>
+
               <option value="Daikon">Daikon</option>
+
               <option value="Onions">Onions</option>
+
               <option value="Cucumbers">Cucumbers</option>
+
             </select>
+
             , FRIED ONIONS.
+
           </div>
+
         </div>
+
         <div class="practice-test-item missing-ingredient-item">
+
           <div class="missing-ingredient-line">
+
             <span class="missing-ingredient-title">GORO HOUSE SALAD</span> - ROMAINE, CILANTRO,
+
             <select id="missing-salad-dressing" data-answer="ASIAN">
+
               <option value="">SELECT</option>
+
               <option value="RANCH">RANCH</option>
+
               <option value="HONEY MUSTARD">HONEY MUSTARD</option>
+
               <option value="SESAME">SESAME</option>
+
               <option value="ASIAN">ASIAN</option>
+
               <option value="BALSAMIC">BALSAMIC</option>
+
             </select>
+
             DRESSING,
+
             <select id="missing-salad-sauce" data-answer="MUSHROOM">
+
               <option value="">SELECT</option>
+
               <option value="PLUM">PLUM</option>
+
               <option value="MUSHROOM">MUSHROOM</option>
+
               <option value="GOCHUJANG">GOCHUJANG</option>
+
               <option value="APPLE">APPLE</option>
+
               <option value="TOGARASHI MAYO">TOGARASHI MAYO</option>
+
             </select>
+
             SAUCE, PICKLED
+
             <select id="missing-salad-pickle" data-answer="RED ONION">
+
               <option value="">SELECT</option>
+
               <option value="DAIKON">DAIKON</option>
+
               <option value="JALAPENOS">JALAPENOS</option>
+
               <option value="FRESNOS">FRESNOS</option>
+
               <option value="RED ONION">RED ONIONS</option>
+
               <option value="CUCUMBERS">CUCUMBERS</option>
+
             </select>
+
             , FRIED SHALLOTS, FRIED NOODLES, MINT.
+
           </div>
+
         </div>
+
         <div class="practice-test-item missing-ingredient-item">
+
           <div class="missing-ingredient-line">
+
             <span class="missing-ingredient-title">CHILLED RAMEN</span> - CHILLED RAMEN NOODLES, GREEN ONIONS, FRIED ONIONS, SEASONED
+
             <select id="missing-chilled-protein" data-answer="SHRIMP">
+
               <option value="">SELECT</option>
+
               <option value="PORK BELLY">PORK BELLY</option>
+
               <option value="TILAPIA">TILAPIA</option>
+
               <option value="TOFU">TOFU</option>
+
               <option value="SHRIMP">SHRIMP</option>
+
               <option value="CHICKEN">CHICKEN</option>
+
             </select>
+
             , SURIMI, MUSTARD GREENS,
+
             <select id="missing-chilled-dressing" data-answer="SESAME">
+
               <option value="">SELECT</option>
+
               <option value="RANCH">RANCH</option>
+
               <option value="SESAME">SESAME</option>
+
               <option value="HONEY MUSTARD">HONEY MUSTARD</option>
+
               <option value="BLEU CHEESE">BLEU CHEESE</option>
+
               <option value="YUZU VINAIGRETTE">YUZU VINAIGRETTE</option>
+
             </select>
+
             DRESSING.
+
           </div>
+
         </div>
+
       </div>
+
       <p style="margin-top: 22px;">NAME THAT RAMEN</p>
+
       <div class="practice-test-list" id="name-that-ramen-test">
+
         <div class="practice-test-item">
+
           <label for="name-that-ramen-1">THIS RAMEN HAS FRIED TOFU, ROASTED TOMATO, MUSHROOMS, FRIED SHALLOTS, SHOYU AND VEGAN BROTH.</label>
+
           <select id="name-that-ramen-1" data-answer="YASAI">
+
             <option value="">SELECT</option>
+
             <option value="BATTLESHIP CURRY">BATTLESHIP CURRY</option>
+
             <option value="YASAI">YASAI</option>
+
             <option value="SPICY MISO">SPICY MISO</option>
+
             <option value="GREEN CHILE">GREEN CHILE</option>
+
             <option value="KIDS RAMEN">KIDS RAMEN</option>
+
             <option value="TORI PAITAN">TORI PAITAN</option>
+
             <option value="BIRRIA">BIRRIA</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="name-that-ramen-2">THIS RAMEN HAS PORK MEATBALLS, AJITAMA, CORN, MENMA, GREEN ONIONS AND FLAVORED OIL AMONG OTHER THINGS.</label>
+
           <select id="name-that-ramen-2" data-answer="SPICY MISO">
+
             <option value="">SELECT</option>
+
             <option value="BATTLESHIP CURRY">BATTLESHIP CURRY</option>
+
             <option value="YASAI">YASAI</option>
+
             <option value="SPICY MISO">SPICY MISO</option>
+
             <option value="GREEN CHILE">GREEN CHILE</option>
+
             <option value="KIDS RAMEN">KIDS RAMEN</option>
+
             <option value="TORI PAITAN">TORI PAITAN</option>
+
             <option value="BIRRIA">BIRRIA</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="name-that-ramen-3">THIS RAMEN HAS CHICKEN MEATBALLS, BENISHOGA, AJITAMA AND GREEN ONIONS AMONG OTHER THINGS.</label>
+
           <select id="name-that-ramen-3" data-answer="BATTLESHIP CURRY">
+
             <option value="">SELECT</option>
+
             <option value="BATTLESHIP CURRY">BATTLESHIP CURRY</option>
+
             <option value="YASAI">YASAI</option>
+
             <option value="SPICY MISO">SPICY MISO</option>
+
             <option value="GREEN CHILE">GREEN CHILE</option>
+
             <option value="KIDS RAMEN">KIDS RAMEN</option>
+
             <option value="TORI PAITAN">TORI PAITAN</option>
+
             <option value="BIRRIA">BIRRIA</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="name-that-ramen-4">THIS RAMEN HAS PICKLED RED ONIONS, AJITAMA, BRISKET AND A TOGARASHI LIME AMONG OTHER THINGS.</label>
+
           <select id="name-that-ramen-4" data-answer="BIRRIA">
+
             <option value="">SELECT</option>
+
             <option value="BATTLESHIP CURRY">BATTLESHIP CURRY</option>
+
             <option value="YASAI">YASAI</option>
+
             <option value="SPICY MISO">SPICY MISO</option>
+
             <option value="GREEN CHILE">GREEN CHILE</option>
+
             <option value="KIDS RAMEN">KIDS RAMEN</option>
+
             <option value="TORI PAITAN">TORI PAITAN</option>
+
             <option value="BIRRIA">BIRRIA</option>
+
           </select>
+
         </div>
+
         <div class="practice-test-item">
+
           <label for="name-that-ramen-5">THIS RAMEN HAS ROASTED TOMATO, SPROUTS, SHISHITOS AND PORK BELLY AMONG OTHER THINGS.</label>
+
           <select id="name-that-ramen-5" data-answer="GREEN CHILE">
+
             <option value="">SELECT</option>
+
             <option value="BATTLESHIP CURRY">BATTLESHIP CURRY</option>
+
             <option value="YASAI">YASAI</option>
+
             <option value="SPICY MISO">SPICY MISO</option>
+
             <option value="GREEN CHILE">GREEN CHILE</option>
+
             <option value="KIDS RAMEN">KIDS RAMEN</option>
+
             <option value="TORI PAITAN">TORI PAITAN</option>
+
             <option value="BIRRIA">BIRRIA</option>
+
           </select>
+
         </div>
+
       </div>
+
       <div class="practice-test-actions">
+
         <button id="gradeShioShoyuButton" class="practice-test-button" type="button">GRADE PRACTICE TEST</button>
+
+        <button id="clearPracticeTestButton" class="practice-test-button clear-button" type="button">CLEAR ANSWERS</button>
+
       </div>
+
       <p id="shioShoyuResult" class="practice-test-feedback"></p>
+
     </div>
+
   </div>
+
+
+
+  <div class="celebration-overlay" id="celebrationOverlay" aria-hidden="true">
+
+    <div class="fireworks-layer" id="fireworksLayer"></div>
+
+    <div class="congrats-stamp" id="congratulationsStamp">CONGRATULATIONS!</div>
+
+  </div>
+
+
 
   <div class="image-lightbox" id="imageLightbox" aria-hidden="true">
+
     <div class="image-lightbox-content">
+
       <button class="modal-close" id="imageLightboxClose" type="button" aria-label="Close image">x</button>
+
       <img id="imageLightboxImage" src="" alt="Expanded food picture" />
+
     </div>
+
   </div>
+
+
 
   <div class="recipe-modal" id="recipeModal" aria-hidden="true">
+
     <div class="recipe-card">
+
       <button class="modal-close" id="recipeModalClose" type="button" aria-label="Close recipe">x</button>
+
       <h3 id="recipeTitle">RECIPE</h3>
+
       <ul id="recipeText" class="recipe-list"></ul>
+
       <img class="recipe-logo" src="gorologo.jpg" alt="Goro logo" />
+
     </div>
+
   </div>
+
+
 
   <div class="recipe-modal study-overlay" id="studyFlashOverlay" aria-hidden="true">
+
     <div class="study-overlay-panel">
+
       <button class="modal-close study-overlay-close" id="studyFlashOverlayClose" type="button" aria-label="Close study flash cards">x</button>
+
       <h2>STUDY FLASH CARDS</h2>
+
       <p>ALL FOOD PICS RECIPE CARDS. CLICK FLIP FOR ANSWER TO REVEAL THE FOOD ITEM NAME.</p>
+
       <p class="study-overlay-note">CLICK X TO GO BACK TO MAIN SITE</p>
+
       <div class="study-flash-grid" id="studyFlashOverlayGrid"></div>
+
     </div>
+
   </div>
 
+
+
   <script>
+
     const tabButtons = document.querySelectorAll('.tab-button');
+
     const tabContents = document.querySelectorAll('.tab-content');
+
     const seeMoreButtons = document.querySelectorAll('.see-more-button');
+
     const ramenDetailGrid = document.getElementById('ramen-bowl-details');
+
     const shareablesDetailGrid = document.getElementById('shareables-details');
+
     const nikumanDetailGrid = document.getElementById('nikuman-details');
+
     const dessertDetailGrid = document.getElementById('dessert-details');
+
     const addonsDetailGrid = document.getElementById('addons-details');
+
     const detailGrids = [ramenDetailGrid, shareablesDetailGrid, nikumanDetailGrid, dessertDetailGrid, addonsDetailGrid].filter(Boolean);
+
     const detailImages = document.querySelectorAll('#food-pics .detail-grid .card-item img');
+
     const recipeButtons = document.querySelectorAll('.recipe-button');
+
     const viewItemButtons = document.querySelectorAll('.view-item-button[data-recipe]');
+
     const studyFlashCardGrid = document.getElementById('studyFlashCardGrid');
+
     const imageLightbox = document.getElementById('imageLightbox');
+
     const imageLightboxImage = document.getElementById('imageLightboxImage');
+
     const imageLightboxClose = document.getElementById('imageLightboxClose');
+
     const recipeModal = document.getElementById('recipeModal');
+
     const recipeModalClose = document.getElementById('recipeModalClose');
+
     const recipeTitle = document.getElementById('recipeTitle');
+
     const recipeText = document.getElementById('recipeText');
+
     const recipeCard = recipeModal.querySelector('.recipe-card');
+
     const studyFlashOverlay = document.getElementById('studyFlashOverlay');
+
     const studyFlashOverlayGrid = document.getElementById('studyFlashOverlayGrid');
+
     const studyFlashOverlayClose = document.getElementById('studyFlashOverlayClose');
+
     const gradeShioShoyuButton = document.getElementById('gradeShioShoyuButton');
+
+    const clearPracticeTestButton = document.getElementById('clearPracticeTestButton');
+
     const shioShoyuResult = document.getElementById('shioShoyuResult');
+
+    const celebrationOverlay = document.getElementById('celebrationOverlay');
+
+    const fireworksLayer = document.getElementById('fireworksLayer');
+
+    const congratulationsStamp = document.getElementById('congratulationsStamp');
+
+    let fireworksIntervalId = null;
+
+    let fireworksStopTimerId = null;
+
     let openedFromMenuDescriptions = false;
 
+
+
     const recipeDescriptions = {
+
       yasai: [
+
         'Flavored Oil',
+
         'Shoyu',
+
         'Vegan Broth',
+
         'Fried Tofu',
+
         'Roasted Tomato',
+
         'Green Onion',
+
         'Mushrooms',
+
         'Fried Shallots',
+
         'Ramen Noodles'
+
       ],
+
       'spicy-miso': [
+
         'Flavored Oil',
+
         'Shio Tare',
+
         'Spicy Miso Paste',
+
         'Tori Paitan Broth',
+
         'Pork Meatballs',
+
         'Ajitama',
+
         'Menma',
+
         'Corn',
+
         'Green Onion',
+
         'Ramen Noodles'
+
       ],
+
       'battleship-curry': [
+
         'Shio Tare',
+
         'Curry Sauce',
+
         'Tori Paitan Broth',
+
         'Curry Oil',
+
         'Benishoga',
+
         'Ajitama',
+
         'Chicken Meatballs',
+
         'Green Onion',
+
         'Ramen Noodles'
+
       ],
+
       birria: [
+
         'Flavored Oil',
+
         'Shoyu',
+
         'Birria Broth',
+
         'Birria Brisket',
+
         'Ajitama',
+
         'Pickled Red Onions',
+
         'Fried Shallots',
+
         'Cilantro',
+
         'Green Onion',
+
         'Togarashi Lime',
+
         'Ramen Noodles'
+
       ],
+
       chilled: [
+
         'Surimi',
+
         'Shrimp',
+
         'Mustard Greens',
+
         'Fried Shallots',
+
         'Sesame Dressing',
+
         'Chilled Ramen Noodles',
+
         'Green Onions'
+
       ],
+
       'green-chile': [
+
         'Shio Tare',
+
         'Green Chile Miso',
+
         'Serrano Oil',
+
         'Tori Paitan Broth',
+
         'Roasted Tomato',
+
         'Ajitama',
+
         'Fried Pork Belly',
+
         'Green Onions',
+
         'Bean Sprouts',
+
         'Shishito Peppers',
+
         'Ramen Noodles'
+
       ],
+
       'tori-paitan': [
+
         'Flavored Oil',
+
         'Shio Tare',
+
         'Tori Paitan Broth',
+
         'Pork Belly',
+
         'Ajitama',
+
         'Green Onion',
+
         'Fried Garlic',
+
         'Menma',
+
         'Ramen Noodles'
+
       ],
+
       kid: [
+
         'Flavored Oil',
+
         'Shio Tare',
+
         'Tori Paitan Broth',
+
         'Ramen Noodles'
+
       ],
+
       'shareables-edamame': [
+
         'Edamame',
+
         'Salt',
+
         'Hot Honey Sauce',
+
         'Fried Garlic'
+
       ],
+
       'shareables-karaage': [
+
         'Chicken Kara-age',
+
         'Pickled Cucumbers',
+
         'Smoked Salt',
+
         'Togarashi Lemon'
+
       ],
+
       'shareables-gyoza': [
+
         '5 piece or 10 piece',
+
         'Chili Vinegar'
+
       ],
+
       'shareables-tokyo-hot-chicken': [
+
         'Chicken Drumsticks',
+
         'Fried Onions',
+
         'Tokyo Hot Oil',
+
         'Green Onions',
+
         'Pickled Daikon'
+
       ],
+
       'shareables-brussel-sprouts': [
+
         'Brussel Sprouts',
+
         'Yuzu Vinaigrette',
+
         'Red Beets',
+
         'Fried Onions',
+
         'Mint',
+
         'Pickled Fresnos'
+
       ],
+
       'shareables-asian-salad': [
+
         'Romaine Lettuce',
+
         'Pickled Red Onion',
+
         'Asian Dressing',
+
         'Cilantro',
+
         'Fried Shallots',
+
         'Mint',
+
         'Mushroom Sauce',
+
         'Fried Noodles'
+
       ],
+
       'nikuman-coconut-shrimp': [
+
         '2 Steamed Buns',
+
         '1.5 oz Togarashi Mayo',
+
         'Coconut Shrimp',
+
         'Cilantro',
+
         'Pickled Red Cabbage'
+
       ],
+
       'nikuman-pork-belly': [
+
         'Steamed Buns',
+
         'Plum Sauce',
+
         'Pork Belly',
+
         'Pickled Cucumber',
+
         'Green Onion'
+
       ],
+
       'nikuman-tofu': [
+
         'Steamed Buns',
+
         'Fried Tofu',
+
         'Mustard Greens',
+
         'Green Onion',
+
         'Fried Onions',
+
         'Mushroom Sauce'
+
       ],
+
       'nikuman-chicken': [
+
         'Steamed Buns',
+
         'Gochujang Sauce',
+
         'Pickled Daikon',
+
         'Green Onion',
+
         'Fried Chicken'
+
       ],
+
       'dessert-vanilla-bean': [
+
         'Vanilla Bean Ice Cream',
+
         'Strawberry Coulis'
+
       ],
+
       'dessert-black-sesame': [
+
         'Black Sesame Ice Cream',
+
         'Sesame Brittle'
+
       ]
+
     };
+
+
 
     const openImageLightbox = (src, altText) => {
+
       imageLightboxImage.src = src;
+
       imageLightboxImage.alt = altText;
+
       imageLightbox.classList.add('active');
+
     };
+
+
 
     const closeImageLightbox = () => {
+
       imageLightbox.classList.remove('active');
+
       imageLightboxImage.src = '';
+
       imageLightboxImage.alt = 'Expanded food picture';
+
       if (openedFromMenuDescriptions) {
+
         openTabById('menu-descriptions');
+
       }
+
       openedFromMenuDescriptions = false;
+
     };
+
+
 
     const openRecipeModal = key => {
+
       const card = document.querySelector(`.recipe-button[data-recipe="${key}"]`)?.closest('.card-item');
+
       const title = card?.querySelector('h3')?.textContent?.trim() || 'RECIPE';
+
       recipeTitle.textContent = title;
+
       recipeCard.classList.toggle('addons-mode', key === 'addons-list');
+
       recipeText.classList.toggle('two-column', key === 'addons-list');
+
       const items = recipeDescriptions[key] || ['Description coming soon.'];
+
       recipeText.innerHTML = '';
+
       items.forEach(item => {
+
         const li = document.createElement('li');
+
         li.textContent = item;
+
         recipeText.appendChild(li);
+
       });
+
       recipeModal.classList.add('active');
+
     };
+
+
 
     const closeRecipeModal = () => {
+
       recipeModal.classList.remove('active');
+
       recipeTitle.textContent = 'RECIPE';
+
       recipeText.innerHTML = '';
+
       recipeText.classList.remove('two-column');
+
       recipeCard.classList.remove('addons-mode');
+
     };
+
+
 
     const openTabById = tabId => {
+
       tabButtons.forEach(btn => btn.classList.remove('active'));
+
       tabContents.forEach(content => content.classList.remove('active'));
+
       const button = document.querySelector(`.tab-button[data-tab="${tabId}"]`);
+
       const target = document.getElementById(tabId);
+
       if (button) button.classList.add('active');
+
       if (target) target.classList.add('active');
+
     };
+
+
 
     const recipeImageMap = {};
+
     const recipeTitleMap = {};
 
+
+
     const escapeHtml = value => String(value)
+
       .replace(/&/g, '&amp;')
+
       .replace(/</g, '&lt;')
+
       .replace(/>/g, '&gt;')
+
       .replace(/\"/g, '&quot;')
+
       .replace(/'/g, '&#39;');
 
+
+
     const buildFlashCardMarkup = () => {
+
       const keys = Object.keys(recipeDescriptions);
+
       return keys.map(key => {
+
         const ingredients = recipeDescriptions[key] || [];
+
         const answerName = recipeTitleMap[key] || key.replace(/-/g, ' ').toUpperCase();
+
         const listItems = ingredients.map(item => `<li>${escapeHtml(item)}</li>`).join('');
 
+
+
         return `
+
           <article class="flash-card">
+
             <div class="flash-card-inner">
+
               <div class="flash-card-face flash-card-front">
+
                 <h3>INGREDIENTS</h3>
+
                 <ul class="flash-ingredients">${listItems}</ul>
+
                 <button class="flash-flip-button" type="button">FLIP FOR ANSWER</button>
+
               </div>
+
               <div class="flash-card-face flash-card-back">
+
                 <div class="flash-answer-label">FOOD ITEM</div>
+
                 <div class="flash-answer-name">${escapeHtml(answerName)}</div>
+
                 <button class="flash-flip-button" type="button">BACK TO INGREDIENTS</button>
+
               </div>
+
             </div>
+
           </article>
+
         `;
+
       }).join('');
+
     };
+
+
 
     const openStudyFlashCardsOverlay = () => {
+
       if (!studyFlashOverlay || !studyFlashOverlayGrid) {
+
         openTabById('study-flash-cards');
+
         return;
+
       }
+
       studyFlashOverlayGrid.innerHTML = buildFlashCardMarkup();
+
       studyFlashOverlay.classList.add('active');
+
       studyFlashOverlay.setAttribute('aria-hidden', 'false');
+
     };
+
+
 
     const closeStudyFlashCardsOverlay = () => {
+
       if (!studyFlashOverlay || !studyFlashOverlayGrid) return;
+
       studyFlashOverlay.classList.remove('active');
+
       studyFlashOverlay.setAttribute('aria-hidden', 'true');
+
     };
+
     document.querySelectorAll('#food-pics .detail-grid .card-item').forEach(card => {
+
       const recipeKey = card.querySelector('.recipe-button')?.dataset.recipe;
+
       const image = card.querySelector('img');
+
       const grid = card.closest('.detail-grid');
+
       if (!recipeKey || !image || !grid) return;
+
       recipeImageMap[recipeKey] = { image, grid };
+
       recipeTitleMap[recipeKey] = (card.querySelector('h3')?.textContent || '').trim();
+
     });
+
+
 
     tabButtons.forEach(button => {
+
       button.addEventListener('click', () => {
+
         if (button.dataset.tab === 'study-flash-cards') {
+
           openStudyFlashCardsOverlay();
+
           return;
+
         }
+
         tabButtons.forEach(btn => btn.classList.remove('active'));
+
         tabContents.forEach(content => content.classList.remove('active'));
+
         button.classList.add('active');
+
         const target = document.getElementById(button.dataset.tab);
+
         if (target) target.classList.add('active');
+
       });
+
     });
 
+
+
     const buildStudyFlashCards = () => {
+
       if (!studyFlashCardGrid) return;
+
       studyFlashCardGrid.innerHTML = buildFlashCardMarkup();
+
     };
 
+
+
     if (studyFlashCardGrid) {
+
       studyFlashCardGrid.addEventListener('click', event => {
+
         const flipButton = event.target.closest('.flash-flip-button');
+
         if (!flipButton) return;
+
         const flashCard = flipButton.closest('.flash-card');
+
         if (!flashCard) return;
+
         flashCard.classList.toggle('flipped');
+
       });
+
     }
 
+
+
     if (studyFlashOverlayGrid) {
+
       studyFlashOverlayGrid.addEventListener('click', event => {
+
         const flipButton = event.target.closest('.flash-flip-button');
+
         if (!flipButton) return;
+
         const flashCard = flipButton.closest('.flash-card');
+
         if (!flashCard) return;
+
         flashCard.classList.toggle('flipped');
+
       });
+
     }
+
+
 
     buildStudyFlashCards();
 
+
+
     seeMoreButtons.forEach(button => {
+
       button.addEventListener('click', () => {
+
         const targetId = button.dataset.target;
+
         if (!targetId) return;
+
         const target = document.getElementById(targetId);
+
         if (!target) return;
+
         const willOpen = !target.classList.contains('active');
+
         detailGrids.forEach(grid => grid.classList.remove('active'));
+
         if (willOpen) {
+
           target.classList.add('active');
+
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
         }
+
       });
+
     });
+
+
 
     detailImages.forEach(img => {
+
       img.addEventListener('click', () => {
+
         openedFromMenuDescriptions = false;
+
         openImageLightbox(img.src, img.alt || 'Expanded food picture');
+
       });
+
     });
+
+
 
     recipeButtons.forEach(button => {
+
       button.addEventListener('click', () => {
+
         openRecipeModal(button.dataset.recipe || '');
+
       });
+
     });
+
+
 
     viewItemButtons.forEach(button => {
+
       button.addEventListener('click', () => {
+
         const recipeKey = button.dataset.recipe || '';
+
         const target = recipeImageMap[recipeKey];
+
         if (!target) return;
 
+
+
         openedFromMenuDescriptions = true;
+
         openTabById('food-pics');
+
         detailGrids.forEach(grid => grid.classList.remove('active'));
+
         target.grid.classList.add('active');
+
         target.grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
         openImageLightbox(target.image.src, target.image.alt || 'Expanded food picture');
+
       });
+
     });
+
+
 
     const buildPracticeTestResults = () => {
+
       const fields = Array.from(document.querySelectorAll('#practice-test select[data-answer]'));
+
       if (!fields.length) return null;
 
+
+
       let correctCount = 0;
+
       fields.forEach(field => {
+
         const expected = (field.dataset.answer || '').trim().toUpperCase();
+
         const actual = (field.value || '').trim().toUpperCase();
+
         const isCorrect = actual !== '' && actual === expected;
 
+
+
         field.classList.remove('correct', 'incorrect');
+
         if (actual === '') {
+
           return;
+
         }
+
+
 
         if (isCorrect) {
+
           field.classList.add('correct');
+
           correctCount += 1;
+
         } else {
+
           field.classList.add('incorrect');
+
         }
+
       });
+
+
 
       const total = fields.length;
+
       const wrongCount = total - correctCount;
+
       const percentage = Math.round((correctCount / total) * 100);
+
       return {
+
         correctCount,
+
         total,
+
         wrongCount,
+
         percentage,
+
       };
+
     };
+
+
 
     const gradeShioShoyuSection = () => {
+
       const results = buildPracticeTestResults();
+
       if (!results) return;
+
       const { correctCount, total, wrongCount, percentage } = results;
+
       shioShoyuResult.innerHTML = `Score: <strong>${correctCount} / ${total}</strong> (${percentage}%)<br>${wrongCount} incorrect.`;
+
       if (correctCount === total) {
+
         shioShoyuResult.innerHTML += ' Great job.';
+
       }
+
+      if (percentage >= 90) {
+
+        launchCelebration();
+
+      } else {
+
+        stopCelebration();
+
+      }
+
     };
 
+
+
+    const stopCelebration = () => {
+
+      if (fireworksIntervalId) {
+
+        window.clearInterval(fireworksIntervalId);
+
+        fireworksIntervalId = null;
+
+      }
+
+      if (fireworksStopTimerId) {
+
+        window.clearTimeout(fireworksStopTimerId);
+
+        fireworksStopTimerId = null;
+
+      }
+
+      if (fireworksLayer) {
+
+        fireworksLayer.innerHTML = '';
+
+      }
+
+      if (congratulationsStamp) {
+
+        congratulationsStamp.classList.remove('show');
+
+      }
+
+      if (celebrationOverlay) {
+
+        celebrationOverlay.classList.remove('active');
+
+      }
+
+    };
+
+
+
+    const createFireworkBurst = (x, y) => {
+
+      if (!fireworksLayer) return;
+
+      const burst = document.createElement('div');
+
+      burst.className = 'firework';
+
+      burst.style.left = `${x}%`;
+
+      burst.style.top = `${y}%`;
+
+
+
+      const sparkCount = 16;
+
+      const palette = ['#ffd866', '#ff6b35', '#ffef9f', '#f94144', '#f9c74f', '#ffe8a6'];
+
+      for (let i = 0; i < sparkCount; i += 1) {
+
+        const angle = (Math.PI * 2 * i) / sparkCount;
+
+        const distance = 72 + Math.random() * 72;
+
+        const spark = document.createElement('span');
+
+        spark.className = 'spark';
+
+        spark.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+
+        spark.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+
+        spark.style.setProperty('--spark-color', palette[Math.floor(Math.random() * palette.length)]);
+
+        burst.appendChild(spark);
+
+      }
+
+
+
+      fireworksLayer.appendChild(burst);
+
+      window.setTimeout(() => burst.remove(), 950);
+
+    };
+
+
+
+    const launchCelebration = () => {
+
+      stopCelebration();
+
+      if (!celebrationOverlay) return;
+
+
+
+      celebrationOverlay.classList.add('active');
+
+      if (congratulationsStamp) {
+
+        congratulationsStamp.classList.remove('show');
+
+        window.setTimeout(() => {
+
+          congratulationsStamp.classList.add('show');
+
+        }, 180);
+
+      }
+
+
+
+      const fireRound = () => {
+
+        createFireworkBurst(12 + Math.random() * 76, 14 + Math.random() * 48);
+
+        createFireworkBurst(12 + Math.random() * 76, 18 + Math.random() * 50);
+
+      };
+
+
+
+      fireRound();
+
+      fireworksIntervalId = window.setInterval(fireRound, 220);
+
+      fireworksStopTimerId = window.setTimeout(() => {
+
+        stopCelebration();
+
+      }, 4200);
+
+    };
+
+
+
+    const clearPracticeTest = () => {
+
+      const fields = Array.from(document.querySelectorAll('#practice-test select[data-answer]'));
+
+      fields.forEach(field => {
+
+        field.value = '';
+
+        field.classList.remove('correct', 'incorrect');
+
+      });
+
+      if (shioShoyuResult) {
+
+        shioShoyuResult.textContent = '';
+
+      }
+
+      stopCelebration();
+
+    };
+
+
+
     if (gradeShioShoyuButton) {
+
       gradeShioShoyuButton.addEventListener('click', gradeShioShoyuSection);
+
     }
+
+    if (clearPracticeTestButton) {
+
+      clearPracticeTestButton.addEventListener('click', clearPracticeTest);
+
+    }
+
+
 
     imageLightboxClose.addEventListener('click', closeImageLightbox);
+
     imageLightbox.addEventListener('click', event => {
+
       if (event.target === imageLightbox) {
+
         closeImageLightbox();
+
       }
+
     });
+
+
 
     recipeModalClose.addEventListener('click', closeRecipeModal);
+
     recipeModal.addEventListener('click', event => {
+
       if (event.target === recipeModal) {
+
         closeRecipeModal();
+
       }
+
     });
+
+
 
     if (studyFlashOverlayClose) {
+
       studyFlashOverlayClose.addEventListener('click', closeStudyFlashCardsOverlay);
+
     }
+
     if (studyFlashOverlay) {
+
       studyFlashOverlay.addEventListener('click', event => {
+
         if (event.target === studyFlashOverlay) {
+
           closeStudyFlashCardsOverlay();
+
         }
+
       });
+
     }
+
+
 
     document.addEventListener('keydown', event => {
+
       if (event.key !== 'Escape') return;
+
       if (imageLightbox.classList.contains('active')) {
+
         closeImageLightbox();
+
       }
+
       if (recipeModal.classList.contains('active')) {
+
         closeRecipeModal();
+
       }
+
       if (studyFlashOverlay?.classList.contains('active')) {
+
         closeStudyFlashCardsOverlay();
+
       }
+
     });
 
+
+
   </script>
+
 </body>
+
 </html>
+
