@@ -1645,11 +1645,44 @@
     }
 
     .button-row a:hover {
-
       background: var(--accent);
-
       color: #07111f;
-
+    }
+    .food-show-row {
+      justify-content: center;
+    }
+    .food-show-launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 860px);
+      min-height: 74px;
+      padding: 18px 24px;
+      border-radius: 16px;
+      border: 3px solid #ffcc33;
+      outline: 3px solid #8e0f0f;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff8d6;
+      background: linear-gradient(90deg, #3a0000 0%, #651010 38%, #8f2a0a 62%, #e0a71c 86%, #ffd866 100%);
+      box-shadow:
+        0 0 0 2px rgba(255, 217, 102, 0.35),
+        0 0 28px rgba(142, 15, 15, 0.45),
+        0 16px 36px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .food-show-launch:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 0 0 2px rgba(255, 217, 102, 0.45),
+        0 0 32px rgba(142, 15, 15, 0.55),
+        0 20px 42px rgba(0, 0, 0, 0.38);
+      color: #fffce8;
     }
 
     .embedded-menu-frame {
@@ -1903,15 +1936,105 @@
     }
 
     .practice-test-feedback {
-
       margin-top: 14px;
-
       font-size: 16px;
-
       color: var(--text-light);
-
       line-height: 1.5;
-
+    }
+    .practice-test-button.clear-button {
+      border-color: #ff9f9f;
+      background: rgba(123, 14, 14, 0.35);
+    }
+    .practice-test-button.clear-button:hover {
+      background: #b51b1b;
+      color: #fff7da;
+    }
+    .celebration-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      display: none;
+      overflow: hidden;
+    }
+    .celebration-overlay.active {
+      display: block;
+    }
+    .fireworks-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .firework {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+    }
+    .firework .spark {
+      --dx: 0px;
+      --dy: 0px;
+      --spark-color: #ffd866;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--spark-color);
+      box-shadow: 0 0 12px var(--spark-color), 0 0 24px var(--spark-color);
+      transform: translate(-50%, -50%);
+      opacity: 1;
+      animation: firework-burst 900ms ease-out forwards;
+    }
+    @keyframes firework-burst {
+      to {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)));
+        opacity: 0;
+      }
+    }
+    .congrats-stamp {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(3.4) rotate(-11deg);
+      opacity: 0;
+      padding: 20px 34px;
+      border: 8px solid #d31c1c;
+      outline: 6px solid #ffd866;
+      border-radius: 14px;
+      background: rgba(10, 0, 0, 0.8);
+      color: #ffd866;
+      font-family: var(--font-display);
+      font-size: clamp(40px, 7vw, 94px);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255, 216, 102, 0.8), 0 6px 20px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 0 36px rgba(211, 28, 28, 0.65),
+        0 0 52px rgba(255, 216, 102, 0.5),
+        0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .congrats-stamp.show {
+      animation: congrats-slam 1000ms cubic-bezier(0.16, 1.06, 0.34, 1) forwards;
+    }
+    @keyframes congrats-slam {
+      0% {
+        transform: translate(-50%, -50%) scale(3.4) rotate(-11deg);
+        opacity: 0;
+      }
+      55% {
+        transform: translate(-50%, -50%) scale(0.78) rotate(-4deg);
+        opacity: 1;
+      }
+      72% {
+        transform: translate(-50%, -50%) scale(1.12) rotate(-2deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1) rotate(-3deg);
+        opacity: 1;
+      }
     }
 
     @media (max-width: 840px) {
@@ -1992,7 +2115,7 @@
 
       <button class="tab-button" data-tab="food-pics">FOOD PICS</button>
 
-      <button class="tab-button" data-tab="download-food-presentation">DOWNLOAD FOOD PRESENTATION</button>
+      <button class="tab-button" data-tab="download-food-presentation">WATCH FOOD SHOW</button>
 
       <button class="tab-button" data-tab="view-menu">VIEW MENU</button>
 
@@ -2417,18 +2540,10 @@
 
 
     <div class="tab-content section-card" id="download-food-presentation">
-
-      <h2>DOWNLOAD FOOD PRESENTATION</h2>
-
-      <div class="button-row">
-
-        <a href="BP GORO TRAINING STUFF/GORO FOOD PIC TRAINING GUIDE.pptx" download="GORO FOOD PIC TRAINING GUIDE.pptx">DOWNLOAD PRESENTATION</a>
-
+      <div class="button-row food-show-row">
+        <a class="food-show-launch" href="https://onedrive.live.com/view.aspx?resid=3C846E5E8D05F957!sfe776ef89cfc4608955531829ea8a0d5&cid=3c846e5e8d05f957&app=PowerPoint" target="_blank" rel="noopener noreferrer">CLICK HERE TO VIEW FOOD SHOW</a>
       </div>
-
     </div>
-
-
 
     <div class="tab-content section-card" id="view-menu">
 
@@ -3001,9 +3116,8 @@
       </div>
 
       <div class="practice-test-actions">
-
         <button id="gradeShioShoyuButton" class="practice-test-button" type="button">GRADE PRACTICE TEST</button>
-
+        <button id="clearPracticeTestButton" class="practice-test-button clear-button" type="button">CLEAR ANSWERS</button>
       </div>
 
       <p id="shioShoyuResult" class="practice-test-feedback"></p>
@@ -3013,6 +3127,11 @@
   </div>
 
 
+
+  <div class="celebration-overlay" id="celebrationOverlay" aria-hidden="true">
+    <div class="fireworks-layer" id="fireworksLayer"></div>
+    <div class="congrats-stamp" id="congratulationsStamp">CONGRATULATIONS!</div>
+  </div>
 
   <div class="image-lightbox" id="imageLightbox" aria-hidden="true">
 
@@ -3117,9 +3236,13 @@
     const studyFlashOverlayClose = document.getElementById('studyFlashOverlayClose');
 
     const gradeShioShoyuButton = document.getElementById('gradeShioShoyuButton');
-
+    const clearPracticeTestButton = document.getElementById('clearPracticeTestButton');
     const shioShoyuResult = document.getElementById('shioShoyuResult');
-
+    const celebrationOverlay = document.getElementById('celebrationOverlay');
+    const fireworksLayer = document.getElementById('fireworksLayer');
+    const congratulationsStamp = document.getElementById('congratulationsStamp');
+    let fireworksIntervalId = null;
+    let fireworksStopTimerId = null;
     let openedFromMenuDescriptions = false;
 
 
@@ -3913,29 +4036,105 @@
 
 
     const gradeShioShoyuSection = () => {
-
       const results = buildPracticeTestResults();
-
       if (!results) return;
-
       const { correctCount, total, wrongCount, percentage } = results;
-
       shioShoyuResult.innerHTML = `Score: <strong>${correctCount} / ${total}</strong> (${percentage}%)<br>${wrongCount} incorrect.`;
-
       if (correctCount === total) {
-
         shioShoyuResult.innerHTML += ' Great job.';
-
       }
-
+      if (percentage >= 90) {
+        launchCelebration();
+      } else {
+        stopCelebration();
+      }
     };
 
+    const stopCelebration = () => {
+      if (fireworksIntervalId) {
+        window.clearInterval(fireworksIntervalId);
+        fireworksIntervalId = null;
+      }
+      if (fireworksStopTimerId) {
+        window.clearTimeout(fireworksStopTimerId);
+        fireworksStopTimerId = null;
+      }
+      if (fireworksLayer) {
+        fireworksLayer.innerHTML = '';
+      }
+      if (congratulationsStamp) {
+        congratulationsStamp.classList.remove('show');
+      }
+      if (celebrationOverlay) {
+        celebrationOverlay.classList.remove('active');
+      }
+    };
 
+    const createFireworkBurst = (x, y) => {
+      if (!fireworksLayer) return;
+      const burst = document.createElement('div');
+      burst.className = 'firework';
+      burst.style.left = `${x}%`;
+      burst.style.top = `${y}%`;
+
+      const sparkCount = 16;
+      const palette = ['#ffd866', '#ff6b35', '#ffef9f', '#f94144', '#f9c74f', '#ffe8a6'];
+      for (let i = 0; i < sparkCount; i += 1) {
+        const angle = (Math.PI * 2 * i) / sparkCount;
+        const distance = 72 + Math.random() * 72;
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        spark.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+        spark.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+        spark.style.setProperty('--spark-color', palette[Math.floor(Math.random() * palette.length)]);
+        burst.appendChild(spark);
+      }
+
+      fireworksLayer.appendChild(burst);
+      window.setTimeout(() => burst.remove(), 950);
+    };
+
+    const launchCelebration = () => {
+      stopCelebration();
+      if (!celebrationOverlay) return;
+
+      celebrationOverlay.classList.add('active');
+      if (congratulationsStamp) {
+        congratulationsStamp.classList.remove('show');
+        window.setTimeout(() => {
+          congratulationsStamp.classList.add('show');
+        }, 180);
+      }
+
+      const fireRound = () => {
+        createFireworkBurst(12 + Math.random() * 76, 14 + Math.random() * 48);
+        createFireworkBurst(12 + Math.random() * 76, 18 + Math.random() * 50);
+      };
+
+      fireRound();
+      fireworksIntervalId = window.setInterval(fireRound, 220);
+      fireworksStopTimerId = window.setTimeout(() => {
+        stopCelebration();
+      }, 4200);
+    };
+
+    const clearPracticeTest = () => {
+      const fields = Array.from(document.querySelectorAll('#practice-test select[data-answer]'));
+      fields.forEach(field => {
+        field.value = '';
+        field.classList.remove('correct', 'incorrect');
+      });
+      if (shioShoyuResult) {
+        shioShoyuResult.textContent = '';
+      }
+      stopCelebration();
+    };
 
     if (gradeShioShoyuButton) {
-
       gradeShioShoyuButton.addEventListener('click', gradeShioShoyuSection);
-
+    }
+    if (clearPracticeTestButton) {
+      clearPracticeTestButton.addEventListener('click', clearPracticeTest);
     }
 
 
